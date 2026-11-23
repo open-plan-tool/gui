@@ -37,6 +37,7 @@ from projects.constants import (
     SIMULATION_STATUS,
     TIMESERIES_ASSET_TYPES,
     TIMESERIES_CATEGORIES,
+    TIMESERIES_TYPES,
     TIMESERIES_UNITS,
     TRUE_FALSE_CHOICES,
     TRUE_FALSE_STRICT_CHOICES,
@@ -816,7 +817,9 @@ class Timeseries(models.Model):
     scenario = models.ForeignKey(
         Scenario, on_delete=models.CASCADE, null=True, blank=True
     )
-    ts_type = models.CharField(max_length=12, choices=MVS_TYPE, blank=True, null=True)
+    ts_type = models.CharField(
+        max_length=12, choices=TIMESERIES_TYPES, blank=True, null=True
+    )
 
     open_source = models.BooleanField(
         null=False, blank=False, choices=BOOL_CHOICES, default=False
