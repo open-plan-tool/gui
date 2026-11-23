@@ -2445,7 +2445,6 @@ def timeseries_save_custom(request):
         values=values,
         ts_type=AssetType.objects.get(asset_type=asset_type_name).mvs_type,
         asset_type=ASSET_TO_TIMESERIES_ASSET_TYPE.get(asset_type_name, asset_type_name),
-        category=ASSET_TYPE_TO_CATEGORY[asset_type_name],
         open_source=False,
         generation_parameters=payload.get("generation_parameters"),
     )

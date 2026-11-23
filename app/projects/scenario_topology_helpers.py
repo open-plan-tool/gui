@@ -616,7 +616,6 @@ def create_timeseries_from_exported_file(
                     user=scenario.project.user,
                     scenario=scenario,
                     ts_type=ts_type,
-                    category=asset_info["mvs_type"] if asset_info else "other",
                     asset_type=asset_data["asset_type"].asset_type,
                     name=f"{asset_data['name']}_ts",
                 )
