@@ -36,7 +36,6 @@ from projects.constants import (
     SIMULATION_SERVERS,
     SIMULATION_STATUS,
     TIMESERIES_ASSET_TYPES,
-    TIMESERIES_CATEGORIES,
     TIMESERIES_TYPES,
     TIMESERIES_UNITS,
     TRUE_FALSE_CHOICES,
@@ -788,9 +787,6 @@ class Timeseries(models.Model):
     )
     units = models.CharField(
         max_length=50, choices=TIMESERIES_UNITS, blank=True, null=True
-    )
-    category = models.CharField(
-        max_length=50, choices=TIMESERIES_CATEGORIES, blank=True, null=True
     )
     asset_type = models.CharField(
         max_length=50,

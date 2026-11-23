@@ -280,6 +280,7 @@ BOOL_CHOICES = ((True, _("Yes")), (False, _("No")))
 
 FLOW_DIRECTION = (("B2A", "Bus_to_Asset"), ("A2B", "Asset_to_Bus"))
 
+
 ENERGY_VECTOR = (
     ("", "Choose..."),
     ("Electricity", _("Electricity")),
@@ -435,18 +436,6 @@ ASSET_VERBOSE_NAMES = {
 
 ASSET_TO_TIMESERIES_ASSET_TYPE = {}
 
-TIMESERIES_UNITS = (
-    ("Wh", "Wh"),
-    ("kWh", "kWh"),
-    ("MWh", "MWh"),
-    ("GWh", "GWh"),
-    ("TWh", "TWh"),
-)
-TIMESERIES_CATEGORIES = (
-    ("other", _("Other")),
-    ("demand", _("Demand")),
-    ("supply", _("Supply")),
-)
 TIMESERIES_TYPES = (("scalar", "scalar"), ("vector", "vector"))
 TIMESERIES_ASSET_TYPES = (
     ("demand", ASSET_VERBOSE_NAMES["demand"]),
