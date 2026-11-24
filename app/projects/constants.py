@@ -281,6 +281,20 @@ BOOL_CHOICES = ((True, _("Yes")), (False, _("No")))
 FLOW_DIRECTION = (("B2A", "Bus_to_Asset"), ("A2B", "Asset_to_Bus"))
 
 
+TIMESERIES_FIELDS = (
+    ("input_timeseries", "input_timeseries"),
+    ("cop", "cop"),
+    ("energy_price", "energy_price"),
+    ("feedin_tariff", "feedin_tariff"),
+)
+
+TIMESERIES_FIELD_UNIT_MAPPING = {
+    "input_timeseries": "kW",
+    "cop": "kWth/kWel",
+    "energy_price": "€/kWh",
+    "feedin_tariff": "€/kWh",
+}
+
 ENERGY_VECTOR = (
     ("", "Choose..."),
     ("Electricity", _("Electricity")),
