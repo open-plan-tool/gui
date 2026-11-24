@@ -36,6 +36,8 @@ from projects.constants import (
     SIMULATION_SERVERS,
     SIMULATION_STATUS,
     TIMESERIES_ASSET_TYPES,
+    TIMESERIES_FIELD_UNIT_MAPPING,
+    TIMESERIES_FIELDS,
     TIMESERIES_TYPES,
     TIMESERIES_UNITS,
     TRUE_FALSE_CHOICES,
@@ -794,6 +796,12 @@ class Timeseries(models.Model):
         blank=True,
         null=True,
     )
+    field = models.CharField(
+        max_length=50,
+        choices=TIMESERIES_FIELDS,
+        blank=True,
+        null=True,
+    )
     generation_parameters = models.JSONField(
         blank=True,
         null=True,
@@ -852,6 +860,10 @@ class Timeseries(models.Model):
             dm["end_date"] = str(end_date)
 
         return dm
+
+    @property
+    def unit(self):
+        return TIMESERIES_FIELD_UNIT_MAPPING.get(self.field, None)
 
     @property
     def get_values(self):
