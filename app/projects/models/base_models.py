@@ -39,7 +39,6 @@ from projects.constants import (
     TIMESERIES_FIELD_UNIT_MAPPING,
     TIMESERIES_FIELDS,
     TIMESERIES_TYPES,
-    TIMESERIES_UNITS,
     TRUE_FALSE_CHOICES,
     TRUE_FALSE_STRICT_CHOICES,
     USER_RATING,
@@ -787,9 +786,6 @@ class Timeseries(models.Model):
     values = ArrayField(
         models.FloatField(), blank=False, default=get_default_timeseries
     )
-    units = models.CharField(
-        max_length=50, choices=TIMESERIES_UNITS, blank=True, null=True
-    )
     asset_type = models.CharField(
         max_length=50,
         choices=TIMESERIES_ASSET_TYPES,
@@ -828,6 +824,8 @@ class Timeseries(models.Model):
     open_source = models.BooleanField(
         null=False, blank=False, choices=BOOL_CHOICES, default=False
     )
+
+    # TODO: add license field
 
     # get this from the scenario
     start_date = models.DateTimeField(blank=True, default=None, null=True)
