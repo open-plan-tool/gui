@@ -328,32 +328,6 @@ CAPACITY = "capacity"
 
 STORAGE_SUB_CATEGORIES = (INPUT_POWER, OUTPUT_POWER, CAPACITY)
 
-VALUE_TYPE = (
-    ("", "Choose..."),
-    ("name", "name"),
-    ("age_installed", "age_installed"),
-    ("installed_capacity", "installed_capacity"),
-    ("capex_fix", "capex_fix"),
-    ("capex_var", "capex_var"),
-    ("opex_fix", "opex_fix"),
-    ("opex_var", "opex_var"),
-    ("lifetime", "lifetime"),
-    ("optimize_cap", "optimize_cap"),
-    ("input_timeseries", "input_timeseries"),
-    ("crate", "crate"),
-    ("efficiency", "efficiency"),
-    ("soc_max", "soc_max"),
-    ("soc_min", "soc_min"),
-    ("dispatchable", "dispatchable"),
-    ("maximum_capacity", "maximum_capacity"),
-    ("energy_price", "energy_price"),
-    ("feedin_tariff", "feedin_tariff"),
-    ("peak_demand", "peak_demand"),
-    ("peak_demand_pricing_period", "peak_demand_pricing_period"),
-    ("renewable_share", "renewable_share"),
-    ("renewable_asset", "renewable_asset"),
-)
-
 ASSET_TYPE = (
     ("", "Choose..."),
     ("dso", "dso"),
