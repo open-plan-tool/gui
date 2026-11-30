@@ -1287,38 +1287,6 @@ def scenario_steps(request, proj_id, step_id=None, scen_id=None):
     )
 
 
-# TODO delete this useless code here
-@login_required
-@require_http_methods(["GET"])
-@user_has_read_rights
-def scenario_view(request, scen_id, step_id):
-    """Scenario View. GET request only."""
-    scenario = get_object_or_404(Scenario, pk=scen_id)
-    return HttpResponseRedirect(reverse("project_search", args=[scenario.project.id]))
-
-
-# TODO delete this useless code here
-@login_required
-@require_http_methods(["GET"])
-@user_is_owner
-def scenario_update(request, scen_id, step_id):
-    """Scenario Update View. POST request only."""
-    scenario = get_object_or_404(Scenario, pk=scen_id)
-    if request.POST:
-        form = ScenarioUpdateForm(request.POST)
-        if form.is_valid():
-            [
-                setattr(scenario, name, value)
-                for name, value in form.cleaned_data.items()
-            ]
-            scenario.save(update_fields=form.cleaned_data.keys())
-            return HttpResponseRedirect(
-                reverse("project_search", args=[scenario.project.id])
-            )
-    else:
-        raise Http404("An error occurred while updating the Scenario.")
-
-
 @login_required
 @require_http_methods(["GET"])
 @user_has_edit_rights
