@@ -41,6 +41,15 @@ if PARAMETERS_LIST_PATH.exists():
 
 parameters_helper = KPIFinder(param_info_dict=PARAMETERS, unit_header="unit")
 
+# Extract all the fields that have ArrayLike set as the open plan input type in the csv file
+TIMESERIES_FIELDS = set(
+    [
+        d["parameter_name"]
+        for param, d in PARAMETERS.items()
+        if "ArrayLike" in d["input_type_openplan"].split(" | ")
+    ]
+)
+
 
 # Helper method to clean dict data from empty values
 def remove_empty_elements(d):
