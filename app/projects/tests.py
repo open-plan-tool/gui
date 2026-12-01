@@ -33,6 +33,7 @@ from projects.forms import asset_form_factory, get_asset_or_404
 from projects.models import (
     Project,
     Scenario,
+    Simulation,
     Asset,
     AssetType,
     Bus,
@@ -363,6 +364,112 @@ class BasicOperationsTest(TestCase):
         response = self.client.post(reverse("logout"), follow=True)
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "index.html")
+
+
+@tag("unittest")
+class EditRightsRequiredViewsTest(TestCase):
+    """simulation reset/cancel, project export and scenario delete all
+    require edit rights (user_has_edit_rights); read rights are not enough."""
+
+    fixtures = [
+        "fixtures/valuetypes.json",
+        "fixtures/test_user.json",
+        "fixtures/minimal_project.json",
+        "fixtures/test_extra_users.json",
+    ]
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command("update_assettype", update=True)
+
+    def setUp(self):
+        self.project = Project.objects.first()
+        self.scenario = self.project.scenario_set.first()
+        self.edit_user = CustomUser.objects.last()
+        self.project.add_viewer_if_not_exist(
+            email=self.edit_user.email, share_rights="edit"
+        )
+
+        self.read_user = CustomUser.objects.create_user(
+            username="readUser",
+            email="read_user@test.com",
+            password="ASas12,.",
+        )
+        self.project.add_viewer_if_not_exist(
+            email=self.read_user.email, share_rights="read"
+        )
+
+    def test_edit_viewer_can_reset_simulation(self):
+        Simulation.objects.create(scenario=self.scenario)
+
+        self.client.force_login(self.edit_user)
+        response = self.client.post(
+            reverse("scenario_reset_simulation", args=[self.scenario.id]),
+            {"confirm": "true"},
+        )
+        self.assertRedirects(
+            response, reverse("project_search", args=[self.project.id])
+        )
+        self.assertFalse(Simulation.objects.filter(scenario=self.scenario).exists())
+
+    def test_read_viewer_cannot_reset_simulation(self):
+        Simulation.objects.create(scenario=self.scenario)
+
+        self.client.force_login(self.read_user)
+        response = self.client.post(
+            reverse("scenario_reset_simulation", args=[self.scenario.id])
+        )
+        self.assertTemplateUsed(response, "error_403.html")
+        self.assertTrue(Simulation.objects.filter(scenario=self.scenario).exists())
+
+    def test_edit_viewer_can_cancel_simulation(self):
+        Simulation.objects.create(scenario=self.scenario)
+
+        self.client.force_login(self.edit_user)
+        response = self.client.get(
+            reverse("simulation_cancel", args=[self.scenario.id])
+        )
+        self.assertRedirects(
+            response,
+            reverse("scenario_review", args=[self.project.id, self.scenario.id]),
+        )
+        self.assertFalse(Simulation.objects.filter(scenario=self.scenario).exists())
+
+    def test_read_viewer_cannot_cancel_simulation(self):
+        Simulation.objects.create(scenario=self.scenario)
+
+        self.client.force_login(self.read_user)
+        response = self.client.get(
+            reverse("simulation_cancel", args=[self.scenario.id])
+        )
+        self.assertTemplateUsed(response, "error_403.html")
+        self.assertTrue(Simulation.objects.filter(scenario=self.scenario).exists())
+
+    def test_edit_viewer_can_export_project(self):
+        self.client.force_login(self.edit_user)
+        response = self.client.get(reverse("project_export", args=[self.project.id]))
+        self.assertEqual(response.status_code, 200)
+
+    def test_read_viewer_cannot_export_project(self):
+        self.client.force_login(self.read_user)
+        response = self.client.get(reverse("project_export", args=[self.project.id]))
+        self.assertTemplateUsed(response, "error_403.html")
+
+    def test_edit_viewer_can_delete_scenario(self):
+        self.client.force_login(self.edit_user)
+        response = self.client.post(
+            reverse("scenario_delete", args=[self.scenario.id]), {"confirm": "true"}
+        )
+        self.assertRedirects(
+            response, reverse("project_search", args=[self.project.id])
+        )
+        self.assertFalse(Scenario.objects.filter(id=self.scenario.id).exists())
+
+    def test_read_viewer_cannot_delete_scenario(self):
+        self.client.force_login(self.read_user)
+        response = self.client.post(reverse("scenario_delete", args=[self.scenario.id]))
+        self.assertTemplateUsed(response, "error_403.html")
+        self.assertTrue(Scenario.objects.filter(id=self.scenario.id).exists())
 
 
 class ExportLoadMixin:
