@@ -315,6 +315,15 @@
             </strong></div>
         </div>
     </div>
+    <div class="summary-row">
+        <div class="summary-card">
+            <div class="small muted">Search</div>
+            <div>
+            {% url 'timeseries_dashboard' as search_url %}
+            {% include "searchbar.html" with search_url=search_url target="#timeseries_table_body" placeholder="Begin typing to search for timeseries..." %}
+            </div>
+        </div>
+    </div>
 
     {% if timeseries_list %}
         <div class="layout">

@@ -2,6 +2,7 @@ import csv
 import io
 import json
 import logging
+import re
 
 from dashboard.helpers import KPIFinder
 from django import forms
@@ -872,3 +873,12 @@ def validate_dp_results(value):
         validate(instance=value, schema=DP_RESULTS_SCHEMA)
     except JSONSchemaValidationError as exc:
         raise ValidationError(f"Invalid dp_results format: {exc.message}")
+
+
+def searchbar_query_filter(search_query, fields):
+    split_words = [search_query] + [t for t in re.split(r"[\s_\-]+", search_query) if t]
+    name_query = Q()
+    for field in fields:
+        for word in split_words:
+            name_query |= Q(**{f"{field}__icontains": word})
+    return name_query

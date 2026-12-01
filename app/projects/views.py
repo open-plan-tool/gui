@@ -38,7 +38,7 @@ from projects.decorators import (
     user_has_read_rights,
     user_is_owner,
 )
-from projects.helpers import PARAMETERS, format_scenario_for_mvs
+from projects.helpers import PARAMETERS, format_scenario_for_mvs, searchbar_query_filter
 from projects.models import (
     ASSET_MAPPING,
     Asset,
@@ -356,6 +356,9 @@ def timeseries_sort_and_filter(request):
         else:
             ordering = field.asc(nulls_first=True)
         timeseries_qs = timeseries_qs.order_by(ordering, "id")
+
+    search = params.get("search", "").strip()
+    timeseries_qs = timeseries_qs.filter(searchbar_query_filter(search, ["name"]))
 
     return timeseries_qs.defer("values")
 
