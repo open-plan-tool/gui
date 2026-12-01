@@ -185,6 +185,7 @@ async function createNodeObject(nodeName, pos_x, pos_y, connectionInputs = 1, co
     else{
         shownName = nodeData.name;
     }
+    shownName = gettext(shownName);
 
     const source_html = `<div class="box" ${ASSET_TYPE_NAME}="${nodeName}">
     </div>
