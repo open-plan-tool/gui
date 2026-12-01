@@ -5141,6 +5141,72 @@ msgstr "Zusammenfassung des zweiten Stakeholder-Workshops zu Tool-Funktionalitä
 msgid "Summary of the first stakeholder workshop on tool requirements"
 msgstr "Zusammenfassung des ersten Stakeholder-Workshops zu Werkzeuganforderungen"
 
+msgid "Optimization of Electricity Costs at an Industrial Site"
+msgstr "Optimierung der Strombezugskosten eines Industriestandorts"
+
+msgid "An industrial site with an annual electricity consumption of 21,563 MWh and a peak load of 5.6 MW aims to increase its self-consumption rate and reduce its grid connection capacity. The expansion of pv and wind power plants as well as a battery storage system are expected to contribute to this. This is analyzed in four scenarios."
+msgstr "Ein Industriestandort mit einem Jahresstromverbrauch von 21.563 MWh und einer Spitzenlast von 5,6 MW strebt eine Erhöhung der Eigenversorgungsquote und eine Reduzierung der Netzanschlussleistung an. Dazu sollen der Ausbau von PV- und Windkraftanlagen sowie ein Batteriespeicher beitragen. Dies wird in vier Szenarien analysiert."
+
+msgid "1. Current State"
+msgstr "1. Aktueller Stand"
+
+msgid "As the reference case, the current state is modeled first. Three wind turbines are already connected to the plant grid; they were built in the immediate vicinity of the factory site. In addition, a pv system is already installed on the roof of a factory hall."
+msgstr "Als Referenzfall wird zunächst der aktuelle Stand modelliert. Ans Werksnetz sind bereits drei Windkraftanlagen angeschlossen, die in unmittelbarer Nähe zum Werksgelände errichtet wurden. Zudem ist bereits eine PV-Anlage auf dem Dach einer Werkshalle installiert."
+
+msgid "2. Current State + PV"
+msgstr "2. Aktueller Stand + PV"
+
+msgid "The addition of a further pv system on open land directly next to the factory site is being assessed for its economic viability."
+msgstr "Der Zubau einer weiteren PV-Anlage auf einer Freifläche unmittelbar neben dem Werksgelände wird auf seine Wirtschaftlichkeit geprüft."
+
+msgid "3. Current State + PV + Wind"
+msgstr "3. Aktueller Stand + PV + Wind"
+
+msgid "Whether the expansion of the wind farm by one additional wind turbine is worthwhile is examined in the third scenario."
+msgstr "Ob sich die Erweiterung des Windparks um eine weitere Windkraftanlage lohnt, untersucht das dritte Szenario."
+
+msgid "4. Current State + PV + Wind + Battery"
+msgstr "4. Aktueller Stand + PV + Wind + Batterie"
+
+msgid "The focus of the fourth scenario is the economic viability of the overall system after the addition of a battery storage system."
+msgstr "Im Fokus des vierten Szenarios steht die Wirtschaftlichkeit des Gesamtsystems nach dem Zubau eines Batteriespeichers."
+
+msgid "PV - Factory Hall"
+msgstr "PV - Werkshalle"
+
+msgid "PV - Expansion (Ground-Mounted)"
+msgstr "PV - Erweiterung (Frei)"
+
+msgid "Wind Turbine"
+msgstr "Windkraftanlage"
+
+msgid "Wind Turbine - Expansion"
+msgstr "Windkraftanlage - Erweiterung"
+
+msgid "Supply Network"
+msgstr "Versorgungsnetz"
+
+msgid "Battery - Expansion"
+msgstr "Batterie - Erweiterung"
+
+msgid "Industrial Site"
+msgstr "Industriestandort"
+
+msgid "Wind Turbine I"
+msgstr "Windkraftanlage I"
+
+msgid "Wind Turbine II"
+msgstr "Windkraftanlage II"
+
+msgid "Wind Turbine III"
+msgstr "Windkraftanlage III"
+
+msgid "PV - Hall 18_migration"
+msgstr "PV - Halle 18_migration"
+
+msgid "PV - Expansion (Water)_migration"
+msgstr "PV - Erweiterung (Wasser)_migration"
+
 msgid "Monday"
 msgstr "Montag"
 
@@ -5715,8 +5781,8 @@ msgstr "Luft-Wärmepumpe"
 msgid "Alternative provision of heat with an air source heat pump"
 msgstr "Alternative Bereitstellung von Wärme mit einer Luft-Wärmepumpe"
 
-msgid "As part of municipal heat planning, this area was assessed as suitable for the expansion of a heat network. The school, which also supplies a daycare centre, serves as the starting point of the heat network. Further scenarios will examine how connecting the 50 single-family and 16 multi-family houses affects the economic viability of the project.\r\nThe total heat demand of the quarter is 3,453 MWh per year. Heat is provided by a large brine heat pump with ground source heat probes and a peak load boiler."
-msgstr "Im Rahmen einer kommunalen Wärmeplanung wurde dieses Gebiet als Eignungsgebiet für den Ausbau eines Wärmenetzes bewertet. Als Keimzelle des Wärmenetzes dient die Schule, die zusätzlich eine Kindertagesstätte mitversorgt. In weiteren Szenarien soll untersucht werden, wie sich der Anschluss der 50 Einfamilien- und 16 Mehrfamilienhäuser auf die Wirtschaftlichkeit des Vorhabens auswirkt.\r\nDer Gesamtwärmebedarf des Quartiers liegt bei 3.453 MWh pro Jahr. Die Wärmebereitstellung erfolgt über eine Großwärmepumpe mit Erdsonden sowie einen Spitzenlastkessel."
+msgid "As part of municipal heat planning, this area was assessed as suitable for the expansion of a heat network. The school, which also supplies a daycare centre, serves as the starting point of the heat network. Further scenarios will examine how connecting the 50 single-family and 16 multi-family houses affects the economic viability of the project.\nThe total heat demand of the quarter is 3,453 MWh per year. Heat is provided by a large brine heat pump with ground source heat probes and a peak load boiler."
+msgstr "Im Rahmen einer kommunalen Wärmeplanung wurde dieses Gebiet als Eignungsgebiet für den Ausbau eines Wärmenetzes bewertet. Als Keimzelle des Wärmenetzes dient die Schule, die zusätzlich eine Kindertagesstätte mitversorgt. In weiteren Szenarien soll untersucht werden, wie sich der Anschluss der 50 Einfamilien- und 16 Mehrfamilienhäuser auf die Wirtschaftlichkeit des Vorhabens auswirkt.\nDer Gesamtwärmebedarf des Quartiers liegt bei 3.453 MWh pro Jahr. Die Wärmebereitstellung erfolgt über eine Großwärmepumpe mit Erdsonden sowie einen Spitzenlastkessel."
 
 msgid "Biogas Heating Boiler"
 msgstr "Biogaskessel"
@@ -5844,8 +5910,8 @@ msgstr "Wechsel der Wärmeversorgung auf eine Wärmepumpe und Erdsonden im Innen
 msgid "The connection of the school and the daycare centre is examined as the reference case. In this scenario, the length of the heat network is 420 m."
 msgstr "Der Anschluss der Schule und der Kita wird als Referenzfall untersucht. In diesem Szenario beträgt die Länge des Wärmenetzes 420 m."
 
-msgid "The effects of connection rates on the sizing of the heat network are examined. The 50 single-family houses and 16 multi-family houses are simulated with a connection rate of 50%.\r\nThe length of the heat network remains 1,400 m."
-msgstr "Die Auswirkungen der Anschlussraten auf die Auslegung des Wärmenetzes wird untersucht. Die 50 Einfamilienhäuser und 16 Mehrfamilienhäuser werden mit einer Anschlussrate von 50% simuliert.\r\nDie Länge des Wärmenetzes beträgt weiterhin 1.400 m."
+msgid "The effects of connection rates on the sizing of the heat network are examined. The 50 single-family houses and 16 multi-family houses are simulated with a connection rate of 50%.\nThe length of the heat network remains 1,400 m."
+msgstr "Die Auswirkungen der Anschlussraten auf die Auslegung des Wärmenetzes wird untersucht. Die 50 Einfamilienhäuser und 16 Mehrfamilienhäuser werden mit einer Anschlussrate von 50% simuliert.\nDie Länge des Wärmenetzes beträgt weiterhin 1.400 m."
 
 msgid "The future heat supply strategy for a residential complex consisting of several connected multi-family houses is being sought. Currently, heating and domestic hot water are provided by a central gas boiler."
 msgstr "Es wird nach der zukünftigen Wärmeversorgungsstrategie für einen Wohnkomplex bestehend aus mehreren verbundenden Mehrfamilienhäusern gesucht. Aktuell wird die Heiz- und Warmwasser-Versorgung mit einem zentralen Gasheizkessel bereitgestellt."
