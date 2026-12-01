@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load i18n %}
+{% load custom_filters %}
 
 {% block navbar %}
     {% include "navbar.html" with user=user scenario_create=True documentation_url=documentation_url%}
@@ -13,8 +14,8 @@
     <section class="wizard">
         <div>
             <h1 class="wizard__name">
-                <span class="project">{{ proj_name }}</span>
-                <span class="scenario">{% translate "Scenario" %} {{ scenario.name }}</span>
+                <span class="project">{% translate proj_name %}</span>
+                <span class="scenario">{% translate "Scenario" %} {{ scenario.name|translate_value }}</span>
             </h1>
             <div class="wizard__steps">
                 <ul>

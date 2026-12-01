@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.conf.urls.i18n import i18n_patterns
 from django.urls import path, re_path, include
 from django.contrib.staticfiles.urls import staticfiles_urlpatterns
+from django.views.i18n import JavaScriptCatalog
 
 from .views import (
     imprint,
@@ -48,5 +49,6 @@ urlpatterns = (
         path("schulungen/", courses, name="courses_de"),
     )
     + [re_path(r"^i18n/", include("django.conf.urls.i18n"))]
+    + [path("jsi18n/", JavaScriptCatalog.as_view(), name="javascript-catalog")]
     + staticfiles_urlpatterns()
 )

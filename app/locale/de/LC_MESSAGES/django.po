@@ -5141,6 +5141,72 @@ msgstr "Zusammenfassung des zweiten Stakeholder-Workshops zu Tool-Funktionalitä
 msgid "Summary of the first stakeholder workshop on tool requirements"
 msgstr "Zusammenfassung des ersten Stakeholder-Workshops zu Werkzeuganforderungen"
 
+msgid "Optimization of Electricity Costs at an Industrial Site"
+msgstr "Optimierung der Strombezugskosten eines Industriestandorts"
+
+msgid "An industrial site with an annual electricity consumption of 21,563 MWh and a peak load of 5.6 MW aims to increase its self-consumption rate and reduce its grid connection capacity. The expansion of pv and wind power plants as well as a battery storage system are expected to contribute to this. This is analyzed in four scenarios."
+msgstr "Ein Industriestandort mit einem Jahresstromverbrauch von 21.563 MWh und einer Spitzenlast von 5,6 MW strebt eine Erhöhung der Eigenversorgungsquote und eine Reduzierung der Netzanschlussleistung an. Dazu sollen der Ausbau von PV- und Windkraftanlagen sowie ein Batteriespeicher beitragen. Dies wird in vier Szenarien analysiert."
+
+msgid "1. Current State"
+msgstr "1. Aktueller Stand"
+
+msgid "As the reference case, the current state is modeled first. Three wind turbines are already connected to the plant grid; they were built in the immediate vicinity of the factory site. In addition, a pv system is already installed on the roof of a factory hall."
+msgstr "Als Referenzfall wird zunächst der aktuelle Stand modelliert. Ans Werksnetz sind bereits drei Windkraftanlagen angeschlossen, die in unmittelbarer Nähe zum Werksgelände errichtet wurden. Zudem ist bereits eine PV-Anlage auf dem Dach einer Werkshalle installiert."
+
+msgid "2. Current State + PV"
+msgstr "2. Aktueller Stand + PV"
+
+msgid "The addition of a further pv system on open land directly next to the factory site is being assessed for its economic viability."
+msgstr "Der Zubau einer weiteren PV-Anlage auf einer Freifläche unmittelbar neben dem Werksgelände wird auf seine Wirtschaftlichkeit geprüft."
+
+msgid "3. Current State + PV + Wind"
+msgstr "3. Aktueller Stand + PV + Wind"
+
+msgid "Whether the expansion of the wind farm by one additional wind turbine is worthwhile is examined in the third scenario."
+msgstr "Ob sich die Erweiterung des Windparks um eine weitere Windkraftanlage lohnt, untersucht das dritte Szenario."
+
+msgid "4. Current State + PV + Wind + Battery"
+msgstr "4. Aktueller Stand + PV + Wind + Batterie"
+
+msgid "The focus of the fourth scenario is the economic viability of the overall system after the addition of a battery storage system."
+msgstr "Im Fokus des vierten Szenarios steht die Wirtschaftlichkeit des Gesamtsystems nach dem Zubau eines Batteriespeichers."
+
+msgid "PV - Factory Hall"
+msgstr "PV - Werkshalle"
+
+msgid "PV - Expansion (Ground-Mounted)"
+msgstr "PV - Erweiterung (Frei)"
+
+msgid "Wind Turbine"
+msgstr "Windkraftanlage"
+
+msgid "Wind Turbine - Expansion"
+msgstr "Windkraftanlage - Erweiterung"
+
+msgid "Supply Network"
+msgstr "Versorgungsnetz"
+
+msgid "Battery - Expansion"
+msgstr "Batterie - Erweiterung"
+
+msgid "Industrial Site"
+msgstr "Industriestandort"
+
+msgid "Wind Turbine I"
+msgstr "Windkraftanlage I"
+
+msgid "Wind Turbine II"
+msgstr "Windkraftanlage II"
+
+msgid "Wind Turbine III"
+msgstr "Windkraftanlage III"
+
+msgid "PV - Hall 18_migration"
+msgstr "PV - Halle 18_migration"
+
+msgid "PV - Expansion (Water)_migration"
+msgstr "PV - Erweiterung (Wasser)_migration"
+
 msgid "Monday"
 msgstr "Montag"
 
@@ -5715,8 +5781,8 @@ msgstr "Luft-Wärmepumpe"
 msgid "Alternative provision of heat with an air source heat pump"
 msgstr "Alternative Bereitstellung von Wärme mit einer Luft-Wärmepumpe"
 
-msgid "As part of municipal heat planning, this area was assessed as suitable for the expansion of a heat network. The school, which also supplies a daycare centre, serves as the starting point of the heat network. Further scenarios will examine how connecting the 50 single-family and 16 multi-family houses affects the economic viability of the project.\r\nThe total heat demand of the quarter is 3,453 MWh per year. Heat is provided by a large brine heat pump with ground source heat probes and a peak load boiler."
-msgstr "Im Rahmen einer kommunalen Wärmeplanung wurde dieses Gebiet als Eignungsgebiet für den Ausbau eines Wärmenetzes bewertet. Als Keimzelle des Wärmenetzes dient die Schule, die zusätzlich eine Kindertagesstätte mitversorgt. In weiteren Szenarien soll untersucht werden, wie sich der Anschluss der 50 Einfamilien- und 16 Mehrfamilienhäuser auf die Wirtschaftlichkeit des Vorhabens auswirkt.\r\nDer Gesamtwärmebedarf des Quartiers liegt bei 3.453 MWh pro Jahr. Die Wärmebereitstellung erfolgt über eine Großwärmepumpe mit Erdsonden sowie einen Spitzenlastkessel."
+msgid "As part of municipal heat planning, this area was assessed as suitable for the expansion of a heat network. The school, which also supplies a daycare centre, serves as the starting point of the heat network. Further scenarios will examine how connecting the 50 single-family and 16 multi-family houses affects the economic viability of the project.\nThe total heat demand of the quarter is 3,453 MWh per year. Heat is provided by a large brine heat pump with ground source heat probes and a peak load boiler."
+msgstr "Im Rahmen einer kommunalen Wärmeplanung wurde dieses Gebiet als Eignungsgebiet für den Ausbau eines Wärmenetzes bewertet. Als Keimzelle des Wärmenetzes dient die Schule, die zusätzlich eine Kindertagesstätte mitversorgt. In weiteren Szenarien soll untersucht werden, wie sich der Anschluss der 50 Einfamilien- und 16 Mehrfamilienhäuser auf die Wirtschaftlichkeit des Vorhabens auswirkt.\nDer Gesamtwärmebedarf des Quartiers liegt bei 3.453 MWh pro Jahr. Die Wärmebereitstellung erfolgt über eine Großwärmepumpe mit Erdsonden sowie einen Spitzenlastkessel."
 
 msgid "Biogas Heating Boiler"
 msgstr "Biogaskessel"
@@ -5844,8 +5910,8 @@ msgstr "Wechsel der Wärmeversorgung auf eine Wärmepumpe und Erdsonden im Innen
 msgid "The connection of the school and the daycare centre is examined as the reference case. In this scenario, the length of the heat network is 420 m."
 msgstr "Der Anschluss der Schule und der Kita wird als Referenzfall untersucht. In diesem Szenario beträgt die Länge des Wärmenetzes 420 m."
 
-msgid "The effects of connection rates on the sizing of the heat network are examined. The 50 single-family houses and 16 multi-family houses are simulated with a connection rate of 50%.\r\nThe length of the heat network remains 1,400 m."
-msgstr "Die Auswirkungen der Anschlussraten auf die Auslegung des Wärmenetzes wird untersucht. Die 50 Einfamilienhäuser und 16 Mehrfamilienhäuser werden mit einer Anschlussrate von 50% simuliert.\r\nDie Länge des Wärmenetzes beträgt weiterhin 1.400 m."
+msgid "The effects of connection rates on the sizing of the heat network are examined. The 50 single-family houses and 16 multi-family houses are simulated with a connection rate of 50%.\nThe length of the heat network remains 1,400 m."
+msgstr "Die Auswirkungen der Anschlussraten auf die Auslegung des Wärmenetzes wird untersucht. Die 50 Einfamilienhäuser und 16 Mehrfamilienhäuser werden mit einer Anschlussrate von 50% simuliert.\nDie Länge des Wärmenetzes beträgt weiterhin 1.400 m."
 
 msgid "The future heat supply strategy for a residential complex consisting of several connected multi-family houses is being sought. Currently, heating and domestic hot water are provided by a central gas boiler."
 msgstr "Es wird nach der zukünftigen Wärmeversorgungsstrategie für einen Wohnkomplex bestehend aus mehreren verbundenden Mehrfamilienhäusern gesucht. Aktuell wird die Heiz- und Warmwasser-Versorgung mit einem zentralen Gasheizkessel bereitgestellt."
@@ -5876,3 +5942,123 @@ msgstr "Abwärmekraftwerk"
 
 msgid "Waste Heat-Bus"
 msgstr "Abwärmebus"
+
+msgid "The number of years the project is intended to be operational. This also sets the installation time of the simulated assets; once the project ends, these assets are considered 'sold' and the refund is credited against the initial investment cost."
+msgstr "Die Anzahl der Jahre, für die das Projekt betrieben werden soll. Dadurch wird zugleich die Installationsdauer der simulierten Anlagen festgelegt; nach Projektende gelten diese Anlagen als verkauft und der Rückerstattungswert wird mit den anfänglichen Investitionskosten verrechnet."
+
+msgid "Accounts for the depreciation in the value of money over time. Commonly derived from the weighted average cost of capital (WACC)."
+msgstr "Berücksichtigt die Abnahme des Geldwerts über die Zeit. Wird üblicherweise aus den gewichteten durchschnittlichen Kapitalkosten (WACC) abgeleitet."
+
+msgid "Tax factor applied in the project's economic calculation."
+msgstr "Steuerfaktor, der bei der wirtschaftlichen Berechnung des Projekts angewendet wird."
+
+msgid "Name of the country where the project is being deployed."
+msgstr "Name des Landes, in dem das Projekt umgesetzt wird."
+
+msgid "Project name"
+msgstr "Projektname"
+
+msgid "Name given to the project."
+msgstr "Name des Projekts."
+
+msgid "Name given to the scenario."
+msgstr "Name des Szenarios."
+
+msgid "Start date"
+msgstr "Startdatum"
+
+msgid "Date and time when the simulation starts with the first time step. Also used for the result graphs and the timeseries upload."
+msgstr "Datum und Uhrzeit, zu denen die Simulation mit dem ersten Zeitschritt beginnt. Wird auch für die Ergebnisdiagramme und den Zeitreihen-Upload verwendet."
+
+msgid "Time step length"
+msgstr "Zeitschrittlänge"
+
+msgid "Length of a simulation time step, in minutes. Currently only 60 minutes is supported."
+msgstr "Länge eines Simulationszeitschritts in Minuten. Derzeit werden nur 60 Minuten unterstützt."
+
+msgid "Evaluated period"
+msgstr "Auswertungszeitraum"
+
+msgid "Number of days for which the simulation is run."
+msgstr "Anzahl der Tage, für die die Simulation durchgeführt wird."
+
+msgid "Minimum share of energy supplied by renewable generation that the optimization needs to meet. Applies to the whole, sector-coupled energy system, not to specific sectors individually."
+msgstr "Mindestanteil der Energieversorgung aus erneuerbarer Erzeugung, den die Optimierung erreichen muss. Gilt für das gesamte sektorgekoppelte Energiesystem und nicht für einzelne Sektoren."
+
+msgid "Maximum emissions"
+msgstr "Maximale Emissionen"
+
+msgid "Maximum amount of total emissions allowed in the optimized energy system."
+msgstr "Maximal zulässige Gesamtemissionen im optimierten Energiesystem."
+
+msgid "Minimum degree of autonomy that the optimization needs to meet. Applies to the whole, sector-coupled energy system, not to specific sectors individually."
+msgstr "Mindestautarkiegrad, den die Optimierung erreichen muss. Gilt für das gesamte sektorgekoppelte Energiesystem und nicht für einzelne Sektoren."
+
+msgid "Temperature of the high-temperature heat reservoir, at the heat pump's exit point. Temperature losses through the heat exchanger are not accounted for."
+msgstr "Temperatur des Hochtemperatur-Wärmereservoirs am Austritt der Wärmepumpe. Temperaturverluste über den Wärmetauscher werden nicht berücksichtigt."
+
+msgid "Temperature of the low-temperature heat reservoir, at the heat pump's entrance point. Temperature losses through the heat exchanger are not accounted for."
+msgstr "Temperatur des Niedertemperatur-Wärmereservoirs am Eintritt der Wärmepumpe. Temperaturverluste über den Wärmetauscher werden nicht berücksichtigt."
+
+msgid "Measure of how efficiently the heat pump transfers heat from a lower to a higher temperature: the ratio of the actual efficiency achieved to the theoretical maximum (Carnot) efficiency."
+msgstr "Maß dafür, wie effizient die Wärmepumpe Wärme von einem niedrigeren auf ein höheres Temperaturniveau überträgt: das Verhältnis des tatsächlich erreichten Wirkungsgrads zum theoretisch maximalen Carnot-Wirkungsgrad."
+
+msgid "For fix tilt: azimuth angle of the module orientation in degrees (North is 0°, East is 90°); for tracker: azimuth angle of the rotation axis for tracking systems."
+msgstr "Bei fester Neigung: Azimutwinkel der Modulausrichtung in Grad (Nord = 0°, Ost = 90°); bei Trackern: Azimutwinkel der Rotationsachse des Nachführsystems."
+
+msgid "Tilt angle in degrees (0° is horizontal, 90° is vertical)."
+msgstr "Neigungswinkel in Grad (0° ist horizontal, 90° ist vertikal)."
+
+msgid "System efficiency"
+msgstr "Systemwirkungsgrad"
+
+msgid "Performance ratio of the total PV system (usually around 0.8)."
+msgstr "Performance Ratio des gesamten PV-Systems (üblicherweise etwa 0,8)."
+
+msgid "Ground coverage ratio"
+msgstr "Flächenbelegungsgrad"
+
+msgid "Ratio of the module area to the ground area of the module field, only needed for tracker."
+msgstr "Verhältnis der Modulfläche zur Bodenfläche des Modulfeldes; wird nur für Tracker benötigt."
+
+msgid "Mounting type"
+msgstr "Montageart"
+
+msgid "Static system, east-west like system or 1-axis tracking system."
+msgstr "Statisches System, Ost-West-System oder einachsiges Nachführsystem."
+
+msgid "Reflection fraction of sunlight in the surrounding area."
+msgstr "Anteil des in der Umgebung reflektierten Sonnenlichts."
+
+msgid "Maximum tilt angle for tracking systems. This value is only used for 'tracker' systems."
+msgstr "Maximaler Neigungswinkel für Nachführsysteme. Dieser Wert wird nur für Tracker-Systeme verwendet."
+
+msgid "Outdoor temperature"
+msgstr "Außentemperatur"
+
+msgid "Constant temperature or timeseries."
+msgstr "Konstante Temperatur oder Zeitreihe."
+
+msgid "Profile type"
+msgstr "Profiltyp"
+
+msgid "Select from one of the available BDEW heat profiles."
+msgstr "Wählen Sie eines der verfügbaren BDEW-Wärmeprofile aus."
+
+msgid "Annual heat demand"
+msgstr "Jahreswärmebedarf"
+
+msgid "Total heat demand in the chosen time period."
+msgstr "Gesamter Wärmebedarf im gewählten Zeitraum."
+
+msgid "Building year"
+msgstr "Baujahr"
+
+msgid "Only for residential buildings, used for estimating insulation."
+msgstr "Nur für Wohngebäude; wird zur Abschätzung der Wärmedämmung verwendet."
+
+msgid "Wind class"
+msgstr "Windklasse"
+
+msgid "Windy for exposed buildings on free fields, near coast or high ground. Not windy for unexposed buildings in villages/cities."
+msgstr "Windig für exponierte Gebäude auf freien Flächen, in Küstennähe oder in Höhenlagen. Nicht windig für geschützte Gebäude in Dörfern und Städten."

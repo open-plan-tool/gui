@@ -1,6 +1,17 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Translation of CharFields and TextFields content in forms [[#619](https://github.com/open-plan-tool/gui/pull/619)]
+- A template filter "translate_value" to use gettext without pre-formatting from translate tag [[#619](https://github.com/open-plan-tool/gui/pull/619)]
+### Changed
+- The list of eesyplan's components' parameters is kept separated from the OpenPlan models' attribute in order to simplify the update of the documentation on RTD  [[#613](https://github.com/open-plan-tool/gui/pull/613)]
+- The list of eesyplan's components' parameters is used to decide which component are shown on the production server and which ones are not [[#614](https://github.com/open-plan-tool/gui/pull/614)]
+
+### Fixed
+- Users with edit rights are now allowed to reset and rerun existing simulations [[#617](https://github.com/open-plan-tool/gui/pull/617)]
+- Fixed typo in eesyplan name [[#617](https://github.com/open-plan-tool/gui/pull/617)]
+- Translate the component names when a matching translation pair exists in the .po file  [[#619](https://github.com/open-plan-tool/gui/pull/619)]
 
 ## [v2.0.2] – 2026-11-18
 

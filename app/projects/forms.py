@@ -26,6 +26,7 @@ from projects.constants import (
 )
 from projects.helpers import (
     PARAMETERS,
+    OPEN_PLAN_PARAMETER_LABELS,
     TS_MANUAL_TYPE,
     TS_SELECT_TYPE,
     TS_UPLOAD_TYPE,
@@ -208,11 +209,20 @@ class OpenPlanModelForm(ModelForm):
                 # set the help text icon already for the non-asset forms as the fields don't get edited later
                 self.add_help_text_icon(fieldname)
 
+        # Add translation of text fields if provided in .po file
+        for name, field in self.fields.items():
+            if isinstance(field, forms.CharField):
+                value = self.initial.get(name)
+                if isinstance(value, str) and value:
+                    self.initial[name] = _(value)
+
     def add_help_text_icon(self, param_name, RTD_link=True):
         if param_name in self.fields:
             full_param_name = (
                 f"{self.component}_{param_name}" if self.component else param_name
             )
+            if full_param_name in OPEN_PLAN_PARAMETER_LABELS:
+                RTD_link = False
             add_help_text_icon(
                 self.fields[param_name], full_param_name, RTD_link=RTD_link
             )
@@ -239,6 +249,12 @@ class OpenPlanForm(forms.Form):
                 RTD_link=RTD_link,
                 RTD_url=RTD_url,
             )
+
+            # Add translation of text fields if provided in .po file
+            if isinstance(field, forms.CharField):
+                value = self.initial.get(fieldname)
+                if isinstance(value, str) and value:
+                    self.initial[fieldname] = _(value)
 
 
 class FeedbackForm(ModelForm):
@@ -594,7 +610,9 @@ class ScenarioUpdateForm(OpenPlanModelForm):
         if project_queryset is not None:
             self.fields["project"] = forms.ChoiceField(
                 label="Project",
-                choices=[p for p in project_queryset.values_list("id", "label")],
+                choices=[
+                    (p[0], _(p[1])) for p in project_queryset.values_list("id", "label")
+                ],
             )
 
         else:

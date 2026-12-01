@@ -151,7 +151,6 @@ urlpatterns = [
         back_to_scenario_review,
         name="back_to_scenario_review",
     ),
-    path("scenario/update/<int:scen_id>", scenario_update, name="scenario_update"),
     path("scenario/delete/<int:scen_id>", scenario_delete, name="scenario_delete"),
     path(
         "scenario/reset/simulation/<int:scen_id>",
