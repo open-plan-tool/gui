@@ -2,4 +2,5 @@
     name="search" placeholder="{{ placeholder|default:'Search...' }}"
     hx-get="{{ search_url }}"
     hx-trigger="input changed delay:500ms, keyup[key=='Enter'], load"
-    hx-target="{{ target }}">
+    hx-target="{{ target }}"
+    hx-include="#filterForm [name]">
