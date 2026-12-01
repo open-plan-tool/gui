@@ -28,6 +28,14 @@ def get_scenario_list_from_project(project):
     return project.scenario_set.all().order_by("name")
 
 
+from django.utils.translation import gettext
+
+
+@register.filter(name="translate_value")
+def translate_value(value):
+    return gettext(value)
+
+
 @register.filter
 def has_viewer_edit_rights(proj_id, user):
     try:
