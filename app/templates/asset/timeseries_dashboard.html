@@ -385,12 +385,6 @@
                 <div id="timeseriesForm">
                     <div class="modal-addendum"></div>
                 </div>
-                {% comment %}
-                <div class="form-group mb-3">
-                    <label for="ts-num-timesteps">Number of timesteps</label>
-                    <input type="number" id="ts-num-timesteps" class="form-control" value="8760" min="1">
-                </div>
-                {% endcomment %}
                 <div id="ts-location-group" style="display:none;">
                     <div class="form-group mb-3">
                         <label for="ts-latitude">Latitude</label>
@@ -490,7 +484,6 @@ updateSortArrows();
                 formData.append(el.name, el.value);
             }
         });
-        // formData.append('num_timesteps', document.getElementById('ts-num-timesteps').value);
 
         fetch(createTimeseriesPostUrl + assetTypeName, {
             method: 'POST',

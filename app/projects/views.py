@@ -2358,9 +2358,7 @@ def custom_timeseries_create(request, scen_id=0, asset_type_name="", asset_uuid=
                 }
 
                 num_timesteps = (
-                    scenario.get_num_timesteps
-                    if scenario
-                    else int(request.POST.get("num_timesteps", 8760))
+                    scenario.get_num_timesteps if scenario else HOURS_PER_YEAR
                 )
                 outdoor_temperature = cleaned_data.get("outdoor_temperature")
                 if outdoor_temperature is not None and not isinstance(
