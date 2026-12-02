@@ -183,8 +183,8 @@ def timeseries_dashboard(request, ts_id=None):
 
     if ts_id is not None:
         try:
-            selected_timeseries = context["timeseries_list"].get(
-                pk=ts_id, user=request.user
+            selected_timeseries = (
+                context["timeseries_list"].defer(None).get(pk=ts_id, user=request.user)
             )
             context["selected_timeseries"] = selected_timeseries
             context["timeseries_edit_form"] = TimeseriesModelForm(
@@ -226,13 +226,24 @@ def timeseries_build_context(request, ts_id=None):
 
     if ts_id is not None:
         try:
-            selected_timeseries = timeseries_qs.get(pk=ts_id, user=request.user)
+            selected_timeseries = timeseries_qs.defer(None).get(
+                pk=ts_id, user=request.user
+            )
         except Timeseries.DoesNotExist:
             selected_timeseries = None
     else:
-        selected_timeseries = timeseries_qs.first()
+        selected_timeseries = timeseries_qs.defer(None).first()
 
-    existing_lengths = sorted(set(len(ts.values) for ts in all_timeseries_qs))
+    existing_lengths = (
+        all_timeseries_qs.annotate(
+            points_count=Func(
+                F("values"), function="cardinality", output_field=DBIntegerField()
+            )
+        )
+        .values_list("points_count", flat=True)
+        .order_by("points_count")
+        .distinct()
+    )
     existing_asset_types = (
         all_timeseries_qs.exclude(asset_type__isnull=True)
         .values_list("asset_type", flat=True)
@@ -346,7 +357,7 @@ def timeseries_sort_and_filter(request):
             ordering = field.asc(nulls_first=True)
         timeseries_qs = timeseries_qs.order_by(ordering, "id")
 
-    return timeseries_qs
+    return timeseries_qs.defer("values")
 
 
 @login_required
