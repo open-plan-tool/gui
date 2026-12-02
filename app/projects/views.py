@@ -261,6 +261,10 @@ def timeseries_build_context(request, ts_id=None):
             (asset_type, ASSET_VERBOSE_NAMES.get(asset_type, asset_type))
             for asset_type in existing_asset_types
         ],
+        "custom_timeseries_types": [
+            (custom_type, ASSET_VERBOSE_NAMES.get(custom_type, custom_type))
+            for custom_type in CUSTOM_TIMESERIES_FORMS
+        ],
         "existing_scenarios": existing_scenarios,
         "selected_length": request.GET.get("length"),
         "selected_asset_type": request.GET.get("asset_type"),

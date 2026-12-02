@@ -371,8 +371,9 @@
                 <div class="form-group mb-3">
                     <label for="ts-type-select">Type</label>
                     <select id="ts-type-select" class="form-select" onchange="loadTsForm()">
-                        <option value="heat_demand" selected>Heat demand</option>
-                        <option value="pv_plant">PV plant</option>
+                        {% for key, label in custom_timeseries_types %}
+                            <option value="{{ key }}"{% if forloop.first %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
                     </select>
                 </div>
 
