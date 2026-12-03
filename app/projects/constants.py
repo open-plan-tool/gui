@@ -280,6 +280,21 @@ BOOL_CHOICES = ((True, _("Yes")), (False, _("No")))
 
 FLOW_DIRECTION = (("B2A", "Bus_to_Asset"), ("A2B", "Asset_to_Bus"))
 
+
+TIMESERIES_FIELDS = (
+    ("input_timeseries", "input_timeseries"),
+    ("cop", "cop"),
+    ("energy_price", "energy_price"),
+    ("feedin_tariff", "feedin_tariff"),
+)
+
+TIMESERIES_FIELD_UNIT_MAPPING = {
+    "input_timeseries": "kW",
+    "cop": "kWth/kWel",
+    "energy_price": "€/kWh",
+    "feedin_tariff": "€/kWh",
+}
+
 ENERGY_VECTOR = (
     ("", "Choose..."),
     ("Electricity", _("Electricity")),
@@ -326,32 +341,6 @@ OUTPUT_POWER = "output_power"
 CAPACITY = "capacity"
 
 STORAGE_SUB_CATEGORIES = (INPUT_POWER, OUTPUT_POWER, CAPACITY)
-
-VALUE_TYPE = (
-    ("", "Choose..."),
-    ("name", "name"),
-    ("age_installed", "age_installed"),
-    ("installed_capacity", "installed_capacity"),
-    ("capex_fix", "capex_fix"),
-    ("capex_var", "capex_var"),
-    ("opex_fix", "opex_fix"),
-    ("opex_var", "opex_var"),
-    ("lifetime", "lifetime"),
-    ("optimize_cap", "optimize_cap"),
-    ("input_timeseries", "input_timeseries"),
-    ("crate", "crate"),
-    ("efficiency", "efficiency"),
-    ("soc_max", "soc_max"),
-    ("soc_min", "soc_min"),
-    ("dispatchable", "dispatchable"),
-    ("maximum_capacity", "maximum_capacity"),
-    ("energy_price", "energy_price"),
-    ("feedin_tariff", "feedin_tariff"),
-    ("peak_demand", "peak_demand"),
-    ("peak_demand_pricing_period", "peak_demand_pricing_period"),
-    ("renewable_share", "renewable_share"),
-    ("renewable_asset", "renewable_asset"),
-)
 
 ASSET_TYPE = (
     ("", "Choose..."),
@@ -435,18 +424,6 @@ ASSET_VERBOSE_NAMES = {
 
 ASSET_TO_TIMESERIES_ASSET_TYPE = {}
 
-TIMESERIES_UNITS = (
-    ("Wh", "Wh"),
-    ("kWh", "kWh"),
-    ("MWh", "MWh"),
-    ("GWh", "GWh"),
-    ("TWh", "TWh"),
-)
-TIMESERIES_CATEGORIES = (
-    ("other", _("Other")),
-    ("demand", _("Demand")),
-    ("supply", _("Supply")),
-)
 TIMESERIES_TYPES = (("scalar", "scalar"), ("vector", "vector"))
 TIMESERIES_ASSET_TYPES = (
     ("demand", ASSET_VERBOSE_NAMES["demand"]),
