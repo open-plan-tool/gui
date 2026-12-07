@@ -253,7 +253,7 @@ def timeseries_build_context(request, ts_id=None):
 
     existing_scenarios = (
         all_timeseries_qs.exclude(scenario__isnull=True)
-        .values_list("scenario_id", "scenario__name")
+        .values_list("scenario__id", "scenario__name")
         .order_by()
         .distinct()
     )
@@ -336,7 +336,7 @@ def timeseries_sort_and_filter(request):
     if selected_length:
         timeseries_qs = timeseries_qs.filter(values__len=int(selected_length))
     if selected_scenario:
-        timeseries_qs = timeseries_qs.filter(scenario_id=selected_scenario)
+        timeseries_qs = timeseries_qs.filter(scenario__id=selected_scenario)
 
     sort = params.get("sort")
     direction = params.get("dir")
