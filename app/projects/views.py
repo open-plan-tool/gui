@@ -217,9 +217,6 @@ def timeseries_dashboard(request, ts_id=None):
 
 def timeseries_build_context(request, ts_id=None):
     timeseries_qs = timeseries_sort_and_filter(request)
-    all_timeseries_qs = Timeseries.objects.filter(user=request.user).exclude(
-        ts_type="scalar"
-    )
 
     if ts_id is not None:
         try:
@@ -232,7 +229,7 @@ def timeseries_build_context(request, ts_id=None):
         selected_timeseries = timeseries_qs.defer(None).first()
 
     existing_lengths = (
-        all_timeseries_qs.annotate(
+        timeseries_qs.annotate(
             points_count=Func(
                 F("values"), function="cardinality", output_field=DBIntegerField()
             )
@@ -242,14 +239,14 @@ def timeseries_build_context(request, ts_id=None):
         .distinct()
     )
     existing_asset_types = (
-        all_timeseries_qs.exclude(asset_type__isnull=True)
+        timeseries_qs.exclude(asset_type__isnull=True)
         .values_list("asset_type", flat=True)
         .order_by()
         .distinct()
     )
 
     existing_scenarios = (
-        all_timeseries_qs.exclude(scenario__isnull=True)
+        timeseries_qs.exclude(scenario__isnull=True)
         .values_list("scenario__id", "scenario__name")
         .order_by()
         .distinct()
