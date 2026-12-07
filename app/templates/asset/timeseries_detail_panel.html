@@ -9,9 +9,6 @@
             <div class="detail-label">Name</div>
             <div>{{ selected_timeseries.name|default:"Unnamed" }}</div>
 
-            <div class="detail-label">Category</div>
-            <div>{{ selected_timeseries.get_category_display|default:"-" }}</div>
-
             <div class="detail-label">Asset type</div>
             <div>{{ selected_timeseries.get_asset_type_display|default:"-" }}</div>
 
@@ -19,7 +16,7 @@
             <div>{{ selected_timeseries.get_ts_type_display|default:"-" }}</div>
 
             <div class="detail-label">Units</div>
-            <div>{{ selected_timeseries.units|default:"-" }}</div>
+            <div>{{ selected_timeseries.unit|default:"-" }}</div>
 
             <div class="detail-label">Scenario</div>
             <div>

@@ -37,6 +37,7 @@ from projects.constants import (
     SIMULATION_STATUS,
     TIMESERIES_ASSET_TYPES,
     TIMESERIES_TYPES,
+    TIMESERIES_UNIT_MAPPING,
     TRUE_FALSE_CHOICES,
     TRUE_FALSE_STRICT_CHOICES,
     USER_RATING,
@@ -859,7 +860,7 @@ class Timeseries(models.Model):
 
     @property
     def unit(self):
-        return TIMESERIES_FIELD_UNIT_MAPPING.get(self.field, None)
+        return TIMESERIES_UNIT_MAPPING.get((self.field, self.asset_type), None)
 
     def get_values(self, scenario=None):
         if self.ts_type == "scalar":
