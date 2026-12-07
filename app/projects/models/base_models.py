@@ -36,8 +36,6 @@ from projects.constants import (
     SIMULATION_SERVERS,
     SIMULATION_STATUS,
     TIMESERIES_ASSET_TYPES,
-    TIMESERIES_FIELD_UNIT_MAPPING,
-    TIMESERIES_FIELDS,
     TIMESERIES_TYPES,
     TRUE_FALSE_CHOICES,
     TRUE_FALSE_STRICT_CHOICES,
@@ -794,7 +792,7 @@ class Timeseries(models.Model):
     )
     field = models.CharField(
         max_length=50,
-        choices=TIMESERIES_FIELDS,
+        choices=TIMESERIES_TYPES,
         blank=True,
         null=True,
     )
