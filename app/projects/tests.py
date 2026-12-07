@@ -1,49 +1,48 @@
-from unittest.mock import patch
-from django.core.exceptions import ValidationError
-from django.forms import Select
-
-from oemof.eesyplan.datapackage.energy_system import create_energy_system_from_dp
-
-from projects.helpers import TimeseriesField, TimeseriesInputWidget
-from projects.helpers import (
-    TS_MANUAL_TYPE,
-    TS_SELECT_TYPE,
-    TS_UPLOAD_TYPE,
-)
-
-
 import datetime
+import difflib
 import json
 import tempfile
 import traceback
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 import requests
-import difflib
-
-
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, Client, tag
+from django.core.management import call_command
+from django.forms import Select
+from django.test import Client, TestCase, tag
 from django.test.client import RequestFactory
 from django.urls import reverse
-from django.core.management import call_command
+from oemof.eesyplan.datapackage.energy_system import create_energy_system_from_dp
+from users.models import CustomUser
+
+from projects.constants import TIMESERIES_FIELDS, TIMESERIES_UNIT_MAPPING
 from projects.forms import asset_form_factory, get_asset_or_404
+from projects.helpers import (
+    PARAMETERS,
+    TS_MANUAL_TYPE,
+    TS_SELECT_TYPE,
+    TS_UPLOAD_TYPE,
+    TimeseriesField,
+    TimeseriesInputWidget,
+)
 from projects.models import (
-    Project,
-    Scenario,
     Asset,
     AssetType,
     Bus,
     ConnectionLink,
+    Project,
+    Scenario,
     Timeseries,
 )
+from projects.models.base_models import ASSET_TYPE_TO_EESYPLAN_COMPONENT
 from projects.scenario_topology_helpers import (
-    load_scenario_from_dict,
     load_project_from_dict,
+    load_scenario_from_dict,
 )
-from users.models import CustomUser
 
 
 def check_all_asset_forms(project_id, client, verbose=False):
@@ -375,7 +374,7 @@ class ExportLoadMixin:
     def setUpTestData(cls):
         call_command("update_assettype", update=True)
         cls.user = CustomUser.objects.first()
-        with open(cls.data_file, "r") as fp:
+        with open(cls.data_file) as fp:
             mydict = json.load(fp)
             load_project_from_dict(mydict, cls.user)
         cls.project = Project.objects.first()
@@ -1725,4 +1724,61 @@ class TimeseriesFieldTest(TestCase):
         self.assertEqual(
             str(selected_options[0]["value"]),
             str(ts.pk),
+        )
+
+
+@tag("unittest")
+class TestEesyplanParameterData(TestCase):
+    # Check that hardcoded lists in constants.py still match with the parameters csv file
+    EESYPLAN_COMPONENT_TO_ASSET_TYPE = {
+        v: k for k, v in ASSET_TYPE_TO_EESYPLAN_COMPONENT.items()
+    }
+
+    def test_timeseries_field_choices_match_csv_arraylike(self):
+        # check that the fields hardcoded in TIMESERIES_FIELDS contain the fields marked as ArrayLike in the csv
+        csv_arraylike_field_names = {
+            d["parameter_name"]
+            for d in PARAMETERS.values()
+            if "ArrayLike" in d["input_type_openplan"].split(" | ")
+        }
+        hardcoded_arraylike_field_names = {name for name, _ in TIMESERIES_FIELDS}
+        mismatch = csv_arraylike_field_names - hardcoded_arraylike_field_names
+
+        # Check that the set of mismatched fields is empty, otherwise return mismatches
+        self.assertEqual(
+            mismatch,
+            set(),
+            "Fields marked as ArrayFields but not available as a field choice in the model",
+        )
+
+    def test_timeseries_unit_mapping_csv_drift(self):
+        csv_arraylike_field_unit_mapping = {
+            (
+                d["parameter_name"],
+                self.EESYPLAN_COMPONENT_TO_ASSET_TYPE.get(d["component"]),
+            ): d["unit"]
+            for d in PARAMETERS.values()
+            if "ArrayLike" in d["input_type_openplan"].split(" | ")
+            and self.EESYPLAN_COMPONENT_TO_ASSET_TYPE.get(d["component"]) is not None
+        }
+
+        unit_mismatch = {
+            key
+            for key in csv_arraylike_field_unit_mapping.keys()
+            & TIMESERIES_UNIT_MAPPING.keys()
+            if csv_arraylike_field_unit_mapping[key] != TIMESERIES_UNIT_MAPPING[key]
+        }
+
+        key_mismatch = (
+            csv_arraylike_field_unit_mapping.keys() - TIMESERIES_UNIT_MAPPING.keys()
+        )
+
+        self.assertEqual(
+            unit_mismatch,
+            set(),
+            "Unit mismatch between csv and TIMESERIES_UNIT_MAPPING",
+        )
+
+        self.assertEqual(
+            key_mismatch, set(), "Field from csv missing in TIMESERIES_UNIT_MAPPING"
         )

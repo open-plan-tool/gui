@@ -14,7 +14,10 @@
                 </a>
             </td>
             <td>{{ ts.get_asset_type_display|default:"-" }}</td>
-            <td>{{ ts.scenario.id|default:"-" }}</td>
+        <td>
+            {{ ts.project_count }} project{% if ts.project_count != 1 %}s{% endif %} <br>
+            {{ ts.scenario.count }} scenario{% if ts.scenario_count != 1 %}s{% endif %}
+        </td>
             <td>{{ ts.points_count|default:0 }}</td>
             <td>
                 {% if ts.annual_total is not None %}

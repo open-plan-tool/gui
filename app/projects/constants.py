@@ -280,6 +280,88 @@ BOOL_CHOICES = ((True, _("Yes")), (False, _("No")))
 
 FLOW_DIRECTION = (("B2A", "Bus_to_Asset"), ("A2B", "Asset_to_Bus"))
 
+TIMESERIES_FIELDS = (
+    ("input_timeseries", "input_timeseries"),
+    ("cop", "cop"),
+    ("energy_price", "energy_price"),
+    ("feedin_tariff", "feedin_tariff"),
+    ("efficiency_electricity_state_a", "efficiency_electricity_state_a"),
+    ("efficiency_electricity_state_b", "efficiency_electricity_state_b"),
+    ("efficiency_heat_state_a", "efficiency_heat_state_a"),
+    ("efficiency_heat_state_b", "efficiency_heat_state_b"),
+    ("fixed_losses_relative", "fixed_losses_relative"),
+    ("fixed_losses_absolute", "fixed_losses_absolute"),
+    ("absolute_losses", "absolute_losses"),
+    # ("minimum", "minimum"), # NOTE: these are timeseries fields in the models but not in the csv
+    # ("maximum", "maximum"),
+    ("fix", "fix"),
+    ("auxiliary_heat_fraction", "auxiliary_heat_fraction"),
+    ("loss_rate", "loss_rate"),
+    ("variable_costs", "variable_costs"),
+    ("soc_min", "soc_min"),
+    ("soc_max", "soc_max"),
+    ("cost", "cost"),
+)
+
+TIMESERIES_UNIT_MAPPING = {
+    ("efficiency_electricity_state_a", "chp"): "",
+    ("efficiency_electricity_state_b", "chp"): "",
+    ("efficiency_heat_state_a", "chp"): "",
+    ("efficiency_heat_state_b", "chp"): "",
+    ("variable_costs", "electrolyzer"): "€/kWh",
+    ("variable_costs", "chp"): "€/kWh",
+    ("variable_costs", "chp_fixed_ratio"): "€/kWh_el",
+    ("variable_costs", "fuel_cell"): "€/kWh",
+    ("variable_costs", "diesel_generator"): "€/kWh",
+    ("variable_costs", "electrical_transformer"): "€/kWh",
+    ("variable_costs", "auxiliary_heat"): "€/kWh",
+    ("variable_costs", "gas_boiler"): "€/kWh",
+    ("variable_costs", "heat_pump"): "€/kWh_th",
+    ("variable_costs", "pv_plant"): "€/kWh",
+    ("variable_costs", "commodity"): "€/kWh",
+    ("variable_costs", "wind_plant"): "€/kWh",
+    ("variable_costs", "solar_thermal_plant"): "€/kWh",
+    ("variable_costs", "geothermal_conversion"): "€/kWh",
+    ("variable_costs", "biogas_plant"): "€/kWh",
+    ("variable_costs", "gess"): "€/kWh",
+    ("variable_costs", "hess"): "€/kWh",
+    ("variable_costs", "h2ess"): "€/kWh",
+    ("variable_costs", "bess"): "€/kWh",
+    ("auxiliary_heat_fraction", "auxiliary_heat"): "",
+    ("cop", "heat_pump"): "kW_th/kW_el",
+    ("input_timeseries", "pv_plant"): "kW/kWp",
+    ("input_timeseries", "wind_plant"): "kW/kW",
+    ("input_timeseries", "heat_demand"): "kW",
+    ("input_timeseries", "demand"): "kW",
+    ("input_timeseries", "h2_demand"): "kW",
+    ("input_timeseries", "gas_demand"): "kW",
+    ("input_timeseries", "solar_thermal_plant"): "kW_th/kW_th",
+    ("input_timeseries", "geothermal_conversion"): "kW_th/kW_th",
+    ("input_timeseries", "biogas_plant"): "kW/kW",
+    ("loss_rate", "gess"): "factor",
+    ("loss_rate", "h2ess"): "factor",
+    ("soc_max", "gess"): "factor",
+    ("soc_max", "h2ess"): "factor",
+    ("soc_max", "hess"): "factor",
+    ("soc_min", "hess"): "factor",
+    ("soc_min", "gess"): "factor",
+    ("soc_min", "h2ess"): "factor",
+    ("soc_min", "bess"): "factor",
+    ("loss_rate", "hess"): "kW/kWh",
+    ("loss_rate", "bess"): "factor",
+    ("fixed_losses_relative", "hess"): "kW/kWh",
+    ("fixed_losses_absolute", "hess"): "kW",
+    ("soc_max", "bess"): "factor",
+    ("variable_costs", "sink"): "€/kWh",
+    ("fix", "sink"): "",
+    ("absolute_losses", "heating_network"): "kW",
+    ("absolute_losses", "heating_pipe"): "kW",
+    ("energy_price", "dso"): "€/kWh",
+    ("feedin_tariff", "dso"): "€/kWh",
+    ("cost", "excess"): "€/kWh",
+    ("cost", "shortage"): "€/kWh",
+}
+
 ENERGY_VECTOR = (
     ("", "Choose..."),
     ("Electricity", _("Electricity")),
@@ -326,32 +408,6 @@ OUTPUT_POWER = "output_power"
 CAPACITY = "capacity"
 
 STORAGE_SUB_CATEGORIES = (INPUT_POWER, OUTPUT_POWER, CAPACITY)
-
-VALUE_TYPE = (
-    ("", "Choose..."),
-    ("name", "name"),
-    ("age_installed", "age_installed"),
-    ("installed_capacity", "installed_capacity"),
-    ("capex_fix", "capex_fix"),
-    ("capex_var", "capex_var"),
-    ("opex_fix", "opex_fix"),
-    ("opex_var", "opex_var"),
-    ("lifetime", "lifetime"),
-    ("optimize_cap", "optimize_cap"),
-    ("input_timeseries", "input_timeseries"),
-    ("crate", "crate"),
-    ("efficiency", "efficiency"),
-    ("soc_max", "soc_max"),
-    ("soc_min", "soc_min"),
-    ("dispatchable", "dispatchable"),
-    ("maximum_capacity", "maximum_capacity"),
-    ("energy_price", "energy_price"),
-    ("feedin_tariff", "feedin_tariff"),
-    ("peak_demand", "peak_demand"),
-    ("peak_demand_pricing_period", "peak_demand_pricing_period"),
-    ("renewable_share", "renewable_share"),
-    ("renewable_asset", "renewable_asset"),
-)
 
 ASSET_TYPE = (
     ("", "Choose..."),
@@ -435,18 +491,6 @@ ASSET_VERBOSE_NAMES = {
 
 ASSET_TO_TIMESERIES_ASSET_TYPE = {}
 
-TIMESERIES_UNITS = (
-    ("Wh", "Wh"),
-    ("kWh", "kWh"),
-    ("MWh", "MWh"),
-    ("GWh", "GWh"),
-    ("TWh", "TWh"),
-)
-TIMESERIES_CATEGORIES = (
-    ("other", _("Other")),
-    ("demand", _("Demand")),
-    ("supply", _("Supply")),
-)
 TIMESERIES_TYPES = (("scalar", "scalar"), ("vector", "vector"))
 TIMESERIES_ASSET_TYPES = (
     ("demand", ASSET_VERBOSE_NAMES["demand"]),

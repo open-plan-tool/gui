@@ -13,7 +13,7 @@ from dashboard.models import FancyResults
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
-from django.db.models import CharField, F, Func, Q, ExpressionWrapper
+from django.db.models import CharField, Count, ExpressionWrapper, F, Func, Q
 from django.db.models import FloatField as DBFloatField
 from django.db.models import IntegerField as DBIntegerField
 from django.db.models.functions import NullIf
@@ -38,7 +38,7 @@ from projects.decorators import (
     user_has_read_rights,
     user_is_owner,
 )
-from projects.helpers import PARAMETERS, format_scenario_for_mvs
+from projects.helpers import PARAMETERS, format_scenario_for_mvs, parse_input_timeseries
 from projects.models import (
     ASSET_MAPPING,
     Asset,
@@ -63,13 +63,13 @@ from projects.models import (
 )
 
 from .constants import (
+    ASSET_VERBOSE_NAMES,
     DONE,
     ERROR,
     MAX_STEP,
     MODIFIED,
     PENDING,
     STEP_LIST,
-    ASSET_VERBOSE_NAMES,
 )
 from .forms import *
 from .requests import (
@@ -91,9 +91,6 @@ from .scenario_topology_helpers import (
     load_scenario_topology_from_db,
     update_deleted_objects_from_database,
 )
-from projects.helpers import format_scenario_for_mvs, PARAMETERS, parse_input_timeseries
-from dashboard.helpers import fetch_user_projects
-from .constants import DONE, PENDING, ERROR, MODIFIED, STEP_LIST, MAX_STEP
 from .services import (
     excuses_design_under_development,
     get_selected_scenarios_in_cache,
@@ -253,7 +250,7 @@ def timeseries_build_context(request, ts_id=None):
 
     existing_scenarios = (
         all_timeseries_qs.exclude(scenario__isnull=True)
-        .values_list("scenario_id", "scenario__name")
+        .values_list("scenario__id", "scenario__name")
         .order_by()
         .distinct()
     )
@@ -313,6 +310,7 @@ def timeseries_sort_and_filter(request):
                 F("values"), function="cardinality", output_field=DBIntegerField()
             )
         )
+        .annotate(project_count=Count("scenario__project", distinct=True))
         .annotate(
             annual_total=ExpressionWrapper(
                 ArraySum(F("values"), output_field=DBFloatField())
@@ -336,7 +334,7 @@ def timeseries_sort_and_filter(request):
     if selected_length:
         timeseries_qs = timeseries_qs.filter(values__len=int(selected_length))
     if selected_scenario:
-        timeseries_qs = timeseries_qs.filter(scenario_id=selected_scenario)
+        timeseries_qs = timeseries_qs.filter(scenario__id=selected_scenario)
 
     sort = params.get("sort")
     direction = params.get("dir")
@@ -2458,7 +2456,6 @@ def timeseries_save_custom(request):
         values=values,
         ts_type=AssetType.objects.get(asset_type=asset_type_name).mvs_type,
         asset_type=ASSET_TO_TIMESERIES_ASSET_TYPE.get(asset_type_name, asset_type_name),
-        category=ASSET_TYPE_TO_CATEGORY[asset_type_name],
         open_source=False,
         generation_parameters=payload.get("generation_parameters"),
     )

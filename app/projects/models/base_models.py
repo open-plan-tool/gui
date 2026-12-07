@@ -36,8 +36,7 @@ from projects.constants import (
     SIMULATION_SERVERS,
     SIMULATION_STATUS,
     TIMESERIES_ASSET_TYPES,
-    TIMESERIES_CATEGORIES,
-    TIMESERIES_UNITS,
+    TIMESERIES_TYPES,
     TRUE_FALSE_CHOICES,
     TRUE_FALSE_STRICT_CHOICES,
     USER_RATING,
@@ -785,15 +784,15 @@ class Timeseries(models.Model):
     values = ArrayField(
         models.FloatField(), blank=False, default=get_default_timeseries
     )
-    units = models.CharField(
-        max_length=50, choices=TIMESERIES_UNITS, blank=True, null=True
-    )
-    category = models.CharField(
-        max_length=50, choices=TIMESERIES_CATEGORIES, blank=True, null=True
-    )
     asset_type = models.CharField(
         max_length=50,
         choices=TIMESERIES_ASSET_TYPES,
+        blank=True,
+        null=True,
+    )
+    field = models.CharField(
+        max_length=50,
+        choices=TIMESERIES_TYPES,
         blank=True,
         null=True,
     )
@@ -813,14 +812,16 @@ class Timeseries(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True
     )
     # TODO check that if both a user and scenario are provided the scenario belongs to the user
-    scenario = models.ForeignKey(
-        Scenario, on_delete=models.CASCADE, null=True, blank=True
+    scenario = models.ManyToManyField(Scenario)
+    ts_type = models.CharField(
+        max_length=12, choices=TIMESERIES_TYPES, blank=True, null=True
     )
-    ts_type = models.CharField(max_length=12, choices=MVS_TYPE, blank=True, null=True)
 
     open_source = models.BooleanField(
         null=False, blank=False, choices=BOOL_CHOICES, default=False
     )
+
+    # TODO: add license field
 
     # get this from the scenario
     start_date = models.DateTimeField(blank=True, default=None, null=True)
@@ -853,6 +854,10 @@ class Timeseries(models.Model):
             dm["end_date"] = str(end_date)
 
         return dm
+
+    @property
+    def unit(self):
+        return TIMESERIES_FIELD_UNIT_MAPPING.get(self.field, None)
 
     @property
     def get_values(self):
