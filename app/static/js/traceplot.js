@@ -74,13 +74,11 @@ function makePlotly( x, y, plot_id="",userLayout=null){
 
 
 function getTimeseriesValues(ts_id, param_name=""){
-    //tsGetUrl is defined in scenario_step2.html
-    fetch(tsGetUrl + "/" + ts_id).then(resp => resp.json()).then(data => {
+    //tsGetUrl and current_scen_id are defined in scenario_step2.html
+    fetch(tsGetUrl + "/" + ts_id + "?scenario_id=" + current_scen_id).then(resp => resp.json()).then(data => {
         let ts_values = data["values"];
-        const ts_length = ts_values.length;
-        // constant / scalar timeseries
-        if(ts_length == 1){
-            ts_values = Array(scen_ts_length).fill(ts_values[0])
+        // constant / scalar timeseries: already expanded to full length by the backend
+        if(data["ts_type"] == "scalar"){
             // update scalar field value for scalar data
             let scalar_id = "id_" + param_name + "_2";
             let scalar_input = document.getElementById(scalar_id);

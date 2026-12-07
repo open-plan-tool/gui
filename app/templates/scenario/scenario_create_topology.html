@@ -136,6 +136,7 @@
 
 <script>
     const csrfToken = '{{ csrf_token }}';
+    const current_scen_id = "{{ scenario.id }}";
     const getAssetFormUrl = `{% url 'get_asset_create_form' scenario.id %}`;
     const assetPortMappingUrl = `{% url 'asset_connection_ports_mapping' %}`;
     const assetPortNumberUrl = `{% url 'asset_connection_ports_number' %}`;

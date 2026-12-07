@@ -802,6 +802,7 @@ def asset_form_factory(asset_type=None, **kwargs):
                         proj_id = self.scenario.project.id
             elif self.existing_asset is not None:
                 self.timestamps = self.existing_asset.timestamps
+                self.scenario = self.existing_asset.scenario
                 self.user = self.existing_asset.scenario.project.user
 
             currency = None
@@ -819,7 +820,9 @@ def asset_form_factory(asset_type=None, **kwargs):
                 for field_name, field in asset_model.get_custom_form_fields().items():
                     if isinstance(field, TimeseriesField):
                         field.assign_queryset(
-                            asset_type=self.asset_type_name, user=self.user
+                            asset_type=self.asset_type_name,
+                            user=self.user,
+                            scenario=getattr(self, "scenario", None),
                         )
 
                     if field_name in self.fields:
@@ -875,6 +878,9 @@ def asset_form_factory(asset_type=None, **kwargs):
                     label=self.fields["input_timeseries"].label,
                     asset_type=self.asset_type_name,
                     custom_form_assets=list(CUSTOM_TIMESERIES_FORMS.keys()),
+                )
+                self.fields["input_timeseries"].scenario = getattr(
+                    self, "scenario", None
                 )
                 # TODO here one can play with min, max, max_length as kwargs
 
@@ -1084,8 +1090,12 @@ def asset_form_factory(asset_type=None, **kwargs):
                     "feedin_tariff" not in self.errors
                     and "energy_price" not in self.errors
                 ):
-                    feedin_tariff = np.array(cleaned_data["feedin_tariff"].get_values)
-                    energy_price = np.array(cleaned_data["energy_price"].get_values)
+                    feedin_tariff = np.array(
+                        cleaned_data["feedin_tariff"].get_values(self.scenario)
+                    )
+                    energy_price = np.array(
+                        cleaned_data["energy_price"].get_values(self.scenario)
+                    )
                     diff = feedin_tariff - energy_price
                     max_capacity = cleaned_data.get("max_capacity", 0)
                     if (diff > 0).any() and max_capacity == 0:

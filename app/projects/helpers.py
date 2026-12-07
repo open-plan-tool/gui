@@ -461,6 +461,7 @@ class TimeseriesField(forms.MultiValueField):
         super().__init__(fields=fields, require_all_fields=False, **kwargs)
         self.widget.widgets[0] = self.fields[0].widget
         self.label = label
+        self.scenario = None
 
     def clean(self, values):
         """If a file is provided it will be considered over the other fields"""
@@ -486,7 +487,7 @@ class TimeseriesField(forms.MultiValueField):
             input_dict = dict(type=TS_UPLOAD_TYPE, extra_info=timeseries_file.name)
         elif timeseries_id != "":
             ts = Timeseries.objects.get(id=timeseries_id)
-            answer = ts.get_values
+            answer = ts.get_values(self.scenario)
             input_dict = dict(type=TS_SELECT_TYPE, extra_info=ts.id)
 
         elif scalar_value != "":
@@ -587,12 +588,13 @@ class TimeseriesField(forms.MultiValueField):
             css.append("is-invalid")
             widget.attrs["class"] = " ".join(css)
 
-    def assign_queryset(self, asset_type, user):
+    def assign_queryset(self, asset_type, user, scenario=None):
         self.fields[0].queryset = Timeseries.objects.filter(
             ~Q(ts_type="scalar")
             & (Q(asset_type=asset_type))
             & (Q(open_source=True) | Q(user=user))
         )
+        self.scenario = scenario
 
 
 def parse_csv_timeseries(file_str):

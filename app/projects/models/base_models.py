@@ -572,7 +572,9 @@ class Scenario(models.Model):
                 if isinstance(absolute_losses, Timeseries):
                     col = f"{absolute_losses.name}__{absolute_losses.id}"
                     bus_resource_rec["absolute_losses"] = col
-                    profile_resource_records.update({col: absolute_losses.get_values})
+                    profile_resource_records.update(
+                        {col: absolute_losses.get_values(self)}
+                    )
                     timeseries_foreign_keys = True
 
             schema = infer_metadata(bus_resource_records[0])
@@ -726,7 +728,7 @@ class Scenario(models.Model):
         db_dp = self.datapackage
         ts_fks = db_dp["data"]["profiles"].values()
         ts_profiles = {
-            f"{ts.name}__{ts.id}": ts.get_values
+            f"{ts.name}__{ts.id}": ts.get_values(self)
             for ts in Timeseries.objects.filter(id__in=ts_fks)
         }
 
@@ -859,10 +861,9 @@ class Timeseries(models.Model):
     def unit(self):
         return TIMESERIES_FIELD_UNIT_MAPPING.get(self.field, None)
 
-    @property
-    def get_values(self):
+    def get_values(self, scenario=None):
         if self.ts_type == "scalar":
-            n = self.scenario.get_num_timesteps
+            n = scenario.get_num_timesteps
             answer = self.values * n
         else:
             answer = self.values
@@ -1178,7 +1179,7 @@ class Asset(TopologyNode):
     @property
     def input_timeseries_values(self):
         if self.is_input_timeseries_empty() is False:
-            answer = self.input_timeseries.get_values
+            answer = self.input_timeseries.get_values(self.scenario)
         else:
             answer = []
         return answer
@@ -1238,7 +1239,7 @@ class Asset(TopologyNode):
 
                 elif isinstance(value, Timeseries):
                     col = f"{value.name}__{value.id}"
-                    profile_resource_rec[col] = value.get_values
+                    profile_resource_rec[col] = value.get_values(self.scenario)
                     value = col
 
                 dp[field] = value
@@ -1402,14 +1403,14 @@ class CHP(Asset):
 
         if self.efficiency_electricity_state_a is not None:
             el_efficiency_no_heat = np.squeeze(
-                np.array(self.efficiency_electricity_state_a.get_values)
+                np.array(self.efficiency_electricity_state_a.get_values(self.scenario))
             )
         else:
             el_efficiency_no_heat = np.array([np.nan] * self.scenario.get_num_timesteps)
 
         if self.efficiency_heat_state_b is not None:
             th_efficiency_max_heat = np.squeeze(
-                np.array(self.efficiency_heat_state_b.get_values)
+                np.array(self.efficiency_heat_state_b.get_values(self.scenario))
             )
         else:
             th_efficiency_max_heat = np.array(
@@ -1419,7 +1420,9 @@ class CHP(Asset):
         if self.efficiency_electricity_state_b is not None:
             beta = (
                 el_efficiency_no_heat
-                - np.array(self.efficiency_electricity_state_b.get_values)
+                - np.array(
+                    self.efficiency_electricity_state_b.get_values(self.scenario)
+                )
             ) / th_efficiency_max_heat
             beta = beta[0]
         else:
@@ -1580,12 +1583,12 @@ class DSO(Asset):
         # (projects/dtos.py, which reads these directly off the base Asset)
         # keeps working. Remove once dso drops MVS support for good.
         if self.energy_price:
-            energy_price = self.energy_price.get_values
+            energy_price = self.energy_price.get_values(self.scenario)
         else:
             energy_price = None
         self.energy_price_asset = energy_price
         if self.feedin_tariff:
-            feedin_tariff = self.feedin_tariff.get_values
+            feedin_tariff = self.feedin_tariff.get_values(self.scenario)
         else:
             feedin_tariff = None
         self.feedin_tariff_asset = feedin_tariff
@@ -1988,7 +1991,7 @@ class ThermalStorage(Asset):
         self.thermal_loss_rate_asset = self.loss_rate
 
         if self.fixed_losses_relative:
-            fixed_losses_relative = self.fixed_losses_relative.get_values
+            fixed_losses_relative = self.fixed_losses_relative.get_values(self.scenario)
         else:
             fixed_losses_relative = None
 

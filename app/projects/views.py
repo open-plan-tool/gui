@@ -2105,6 +2105,14 @@ def get_timeseries(request, ts_id=None):
     if request.method == "GET":
         if ts_id is not None:
             ts = Timeseries.objects.get(id=ts_id)
+            # only a scalar timeseries needs a scenario, to know how manytimesteps to expand its single value to
+            scenario = None
+            if ts.ts_type == "scalar":
+                scenario_id = request.GET.get("scenario_id")
+                if scenario_id is not None:
+                    scenario = get_object_or_404(Scenario, id=scenario_id)
+                elif ts.scenario.exists():
+                    scenario = ts.scenario.first()
             generation_parameters = ts.generation_parameters
             units = {}
             labels = {}
@@ -2124,7 +2132,8 @@ def get_timeseries(request, ts_id=None):
                 }
             return JsonResponse(
                 {
-                    "values": ts.get_values,
+                    "values": ts.get_values(scenario),
+                    "ts_type": ts.ts_type,
                     "generation_parameters": generation_parameters,
                     "units": units,
                     "labels": labels,
