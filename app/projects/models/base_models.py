@@ -270,6 +270,24 @@ def infer_simple_type(value, field_name=None):
     return "string"
 
 
+def merge_resource_records(resource_records):
+    """Combine the records of one resource into one representative record.
+
+    Each field gets the first non-empty value over all records. Inferring the
+    schema from the first record only dropped foreign keys (e.g. the heat source
+    bus ``bus_in_heat`` when the first heat pump has none) and typed numeric
+    columns as string when the first value was empty.
+    """
+    merged = {}
+    for record in resource_records:
+        for field_name, field_value in record.items():
+            if field_name not in merged or (
+                merged[field_name] in (None, "") and field_value not in (None, "")
+            ):
+                merged[field_name] = field_value
+    return merged
+
+
 def infer_metadata(resource_records, bus_names=None, profile_names=None):
     """Helper function to generate the datapackage.json file for scenario's assets"""
     if bus_names is None:
@@ -541,7 +559,9 @@ class Scenario(models.Model):
             # Add the resource's instances to a file in the "elements" folder of the datapackage
             if resource_records:
                 # TODO here we could write the schema explicitely, at least installed_capacity is erroneously taken as a string
-                schema = infer_metadata(resource_records[0], bus_names, profile_names)
+                schema = infer_metadata(
+                    merge_resource_records(resource_records), bus_names, profile_names
+                )
                 resource_metadata["schema"].update(schema)
                 out_path = elements_folder / f"{facade_name}.csv"
                 Path(out_path).parent.mkdir(parents=True, exist_ok=True)
@@ -576,7 +596,7 @@ class Scenario(models.Model):
                     profile_resource_records.update({col: absolute_losses.get_values})
                     timeseries_foreign_keys = True
 
-            schema = infer_metadata(bus_resource_records[0])
+            schema = infer_metadata(merge_resource_records(bus_resource_records))
             resource_metadata["schema"].update(schema)
             if timeseries_foreign_keys:
                 resource_metadata["schema"]["foreignKeys"].append(
