@@ -9,6 +9,7 @@
 - The list of eesyplan's components' parameters is used to decide which component are shown on the production server and which ones are not [[#614](https://github.com/open-plan-tool/gui/pull/614)]
 
 ### Fixed
+- The datapackage schema (foreign keys, field types) is inferred from all records of a resource, not only the first one, so e.g. a ground source heat pump keeps its heat source bus when the first heat pump has none [[#622](https://github.com/open-plan-tool/gui/pull/622)]
 - Users with edit rights are now allowed to reset and rerun existing simulations [[#617](https://github.com/open-plan-tool/gui/pull/617)]
 - Fixed typo in eesyplan name [[#617](https://github.com/open-plan-tool/gui/pull/617)]
 - Translate the component names when a matching translation pair exists in the .po file  [[#619](https://github.com/open-plan-tool/gui/pull/619)]
