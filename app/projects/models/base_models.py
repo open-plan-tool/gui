@@ -812,9 +812,7 @@ class Timeseries(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True
     )
     # TODO check that if both a user and scenario are provided the scenario belongs to the user
-    scenario = models.ForeignKey(
-        Scenario, on_delete=models.CASCADE, null=True, blank=True
-    )
+    scenario = models.ManyToManyField(Scenario)
     ts_type = models.CharField(
         max_length=12, choices=TIMESERIES_TYPES, blank=True, null=True
     )
