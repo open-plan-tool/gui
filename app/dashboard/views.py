@@ -1172,9 +1172,8 @@ def download_results_datapackage(request, scen_id):
     with tempfile.TemporaryDirectory() as temp_dir:
         destination_path = Path(temp_dir)
 
-        datapackage.rebuild_dp_from_json(
-            json.loads(scenario.simulation.dp_results), destination_path, overwrite=True
-        )
+        dp_results = scenario.simulation.dp_results
+        datapackage.rebuild_dp_from_json(dp_results, destination_path, overwrite=True)
 
         # Place the temp directory into a zip folder
         zip_buffer = BytesIO()
