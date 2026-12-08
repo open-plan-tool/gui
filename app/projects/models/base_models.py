@@ -363,8 +363,10 @@ class Scenario(models.Model):
 
         for i in range(self.evaluated_period):
             for j in range(n_occurence_per_day):
+                # the first timestep starts at start_date (previously shifted by
+                # one day plus one timestep, i.e. 25 h for hourly scenarios)
                 iter_date = self.start_date + timedelta(
-                    days=i + 1, minutes=self.time_step * (j + 1)
+                    days=i, minutes=self.time_step * j
                 )
                 if json_format is True:
                     iter_date = iter_date.isoformat().replace("T", " ")
