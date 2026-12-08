@@ -1336,8 +1336,8 @@ class CHPAssetTest(TestCase):
             values=[1.0] * len(self.scenario.get_timestamps()),
             user=self.project.user,
             name="demand_ts",
-            scenario=self.scenario,
         )
+        timeseries.scenario.add(self.scenario)
         demand = Asset.objects.create(
             name="demand-ezp",
             scenario=self.scenario,

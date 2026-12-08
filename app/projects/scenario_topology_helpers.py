@@ -1,35 +1,35 @@
-import uuid
-import numpy as np
 import datetime
+import json
+import logging
 
+import numpy as np
+from django.core.exceptions import ValidationError
+
+# region sent db nodes to js
 from django.db import models
 from django.forms import MultiValueField
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
-from projects.models import (
-    Bus,
-    AssetType,
-    Scenario,
-    ConnectionLink,
-    Asset,
-    HeatingNetwork,
-    ASSET_MAPPING,
-    Project,
-    EconomicData,
-    COPCalculator,
-    Simulation,
-    ParameterChangeTracker,
-    AssetChangeTracker,
-    Timeseries,
-)
-import json
-from django.core.exceptions import NON_FIELD_ERRORS, ValidationError
-from projects.forms import asset_form_factory, BusForm, get_asset_or_404
 from django.template.loader import get_template
 from django.utils.translation import gettext_lazy as _
 
-# region sent db nodes to js
-from django.http import JsonResponse
-import logging
+from projects.forms import BusForm, asset_form_factory, get_asset_or_404
+from projects.models import (
+    ASSET_MAPPING,
+    Asset,
+    AssetChangeTracker,
+    AssetType,
+    Bus,
+    ConnectionLink,
+    COPCalculator,
+    EconomicData,
+    HeatingNetwork,
+    ParameterChangeTracker,
+    Project,
+    Scenario,
+    Simulation,
+    Timeseries,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -548,85 +548,83 @@ def create_timeseries_from_exported_file(
     asset_data, timeseries_field, scenario, asset_info=None
 ):
     ts_data = asset_data.get(timeseries_field, None)
-    if ts_data is not None:
-        if isinstance(ts_data, int):
-            logger.warning(
-                f"Asset {asset_data['name']} still has timeseries exported as ts_id"
-            )
-            input_ts = Timeseries.objects.filter(id=ts_data)
-            if input_ts.exists():
-                asset_data[timeseries_field] = input_ts.get()
-            else:
-                logger.error(
-                    f"No timeseries with id {ts_data} has been found for asset {asset_data['name']}, skipping it"
-                )
-                asset_data.pop(timeseries_field)
-        elif isinstance(ts_data, float):
-            logger.warning(
-                f"Asset {asset_data['name']} still has timeseries exported as constant value just a float"
-            )
-            input_ts, created = Timeseries.objects.get_or_create(
-                user=scenario.project.user,
-                values=[ts_data],
-                scenario=scenario,
-                ts_type="scalar",
-                asset_type=asset_data["asset_type"].asset_type,
-            )
-            input_ts.save()
-            asset_data[timeseries_field] = input_ts
-        elif isinstance(ts_data, dict):
-            # format the date timestamps as datetime objects
-            for k in ("start_date", "end_date"):
-                if k in ts_data and ts_data[k] is not None:
-                    ts_data[k] = datetime.datetime.strptime(
-                        ts_data[k], "%Y-%m-%d %H:%M:%S"
-                    )
-            ts_data["scenario"] = scenario
-            if len(ts_data["values"]) > 1:
-                ts_type = "timeseries"
-                if np.abs(np.diff(np.array(ts_data["values"]))).sum() == 0:
-                    ts_data["values"] = [ts_data["values"][0]]
-                    ts_type = "scalar"
-            else:
-                ts_type = "scalar"
+    if ts_data is None:
+        # No timeseries assigned to this field
+        return asset_data
 
-            if ts_data["category"] is None:
-                ts_data["category"] = ts_data["ts_type"]
-                ts_data["ts_type"] = ts_type
-
-            input_ts, created = Timeseries.objects.get_or_create(
-                user=scenario.project.user, **ts_data
-            )
-            input_ts.save()
-            asset_data[timeseries_field] = input_ts
-        elif isinstance(ts_data, str):
-            logger.warning(
-                f"Asset {asset_data['name']} still has timeseries exported as a string dump of the array"
-            )
-            try:
-                values = json.loads(ts_data)
-                if isinstance(values, list):
-                    ts_type = "timeseries"
-                else:
-                    values = [values]
-                    ts_type = "scalar"
-
-                input_ts, created = Timeseries.objects.get_or_create(
-                    values=values,
-                    user=scenario.project.user,
-                    scenario=scenario,
-                    ts_type=ts_type,
-                    asset_type=asset_data["asset_type"].asset_type,
-                    name=f"{asset_data['name']}_ts",
-                )
-                asset_data[timeseries_field] = input_ts
-            except json.decoder.JSONDecodeError:
-                pass
+    # instantiate empty dict to populate the timeseries later and get rid of multiple get_or_create calls
+    instance_data = {}
+    instance_data["field"] = timeseries_field
+    instance_data["user"] = scenario.project.user
+    instance_data["asset_type"] = asset_data["asset_type"].asset_type
+    if isinstance(ts_data, int):
+        logger.warning(
+            f"Asset {asset_data['name']} still has timeseries exported as ts_id"
+        )
+        input_ts = Timeseries.objects.filter(id=ts_data)
+        if input_ts.exists():
+            asset_data[timeseries_field] = input_ts.get()
         else:
             logger.error(
-                f"The timeseries for asset {asset_data['name']} is neither an existing Timeseries instance's id nor a dict with Timeserie's attributes"
+                f"No timeseries with id {ts_data} has been found for asset {asset_data['name']}, skipping it"
             )
             asset_data.pop(timeseries_field)
+    elif isinstance(ts_data, float):
+        logger.warning(
+            f"Asset {asset_data['name']} still has timeseries exported as constant value just a float"
+        )
+        instance_data["values"] = [ts_data]
+        instance_data["ts_type"] = "scalar"
+        # asset_data[timeseries_field] = input_ts
+    elif isinstance(ts_data, dict):
+        # format the date timestamps as datetime objects
+        instance_data = instance_data | ts_data
+        for k in ("start_date", "end_date"):
+            if k in instance_data and instance_data[k] is not None:
+                ts_data[k] = datetime.datetime.strptime(
+                    instance_data[k], "%Y-%m-%d %H:%M:%S"
+                )
+        if len(instance_data["values"]) > 1:
+            ts_type = "vector"
+            if np.abs(np.diff(np.array(instance_data["values"]))).sum() == 0:
+                instance_data["values"] = [instance_data["values"][0]]
+                ts_type = "scalar"
+        else:
+            ts_type = "scalar"
+
+        instance_data["ts_type"] = ts_type
+
+    elif isinstance(ts_data, str):
+        logger.warning(
+            f"Asset {asset_data['name']} still has timeseries exported as a string dump of the array"
+        )
+        try:
+            values = json.loads(ts_data)
+            if isinstance(values, list):
+                ts_type = "vector"
+            else:
+                values = [values]
+                ts_type = "scalar"
+
+            instance_data["values"] = values
+            instance_data["ts_type"] = ts_type
+            instance_data["name"] = f"{asset_data['name']}_ts"
+
+        except json.decoder.JSONDecodeError:
+            pass
+    else:
+        logger.error(
+            f"The timeseries for asset {asset_data['name']} is neither an existing Timeseries instance's id nor a dict with Timeserie's attributes"
+        )
+        asset_data.pop(timeseries_field)
+
+    # Filter the dict data to only pass valid fields (will drop deleted fields like category and units)
+    valid_fields = {f.name for f in Timeseries._meta.get_fields() if f.concrete}
+    instance_data = {k: v for k, v in instance_data.items() if k in valid_fields}
+
+    input_ts, created = Timeseries.objects.get_or_create(**instance_data)
+    input_ts.scenario.add(scenario)
+    asset_data[timeseries_field] = input_ts
     return asset_data
 
 

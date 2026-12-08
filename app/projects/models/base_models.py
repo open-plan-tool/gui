@@ -1331,7 +1331,7 @@ class Asset(TopologyNode):
             dm["parent_asset"] = self.parent_asset.name
 
         for field in self.timeseries_fields:
-            if getattr(existing_asset, field) is not None:
+            if field in fields and getattr(existing_asset, field) is not None:
                 input_ts = Timeseries.objects.filter(id=dm[field])
                 if input_ts.exists():
                     dm[field] = input_ts.get().export()
