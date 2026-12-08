@@ -1173,9 +1173,6 @@ def download_results_datapackage(request, scen_id):
         destination_path = Path(temp_dir)
 
         dp_results = scenario.simulation.dp_results
-        # lokaler Fix: dp_results ist ein JSONField und liegt bereits als dict vor
-        if isinstance(dp_results, (str, bytes)):
-            dp_results = json.loads(dp_results)
         datapackage.rebuild_dp_from_json(dp_results, destination_path, overwrite=True)
 
         # Place the temp directory into a zip folder
