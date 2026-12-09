@@ -20,7 +20,6 @@ from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 
 from projects.constants import (
-    ASSET_TO_TIMESERIES_ASSET_TYPE,
     CURRENCY_SYMBOLS,
     RENEWABLE_ASSETS,
 )
@@ -1067,6 +1066,7 @@ def asset_form_factory(asset_type=None, **kwargs):
                 if field in cleaned_data:
                     # TODO add either a checkbox or a user setting to save ts to model
                     ts_data = json.loads(cleaned_data[field])
+                    ts_data["field"] = field
                     input_method = ts_data["input_method"]["type"]
                     if input_method == TS_UPLOAD_TYPE or input_method == TS_MANUAL_TYPE:
                         # replace the dict with a new timeseries instance
@@ -1114,15 +1114,13 @@ def asset_form_factory(asset_type=None, **kwargs):
                 "extra_info", "no_name"
             )
             timeseries_values = input_timeseries["values"]
+            timeseries_field = input_timeseries["field"]
 
             ts_default_settings = {
                 "ts_type": self.asset_type.mvs_type,
                 "open_source": False,
             }
             asset_type_name = self.asset_type.asset_type
-            ts_asset_type = ASSET_TO_TIMESERIES_ASSET_TYPE.get(
-                asset_type_name, asset_type_name
-            )
 
             if input_timeseries["input_method"]["type"] == TS_MANUAL_TYPE:
                 if len(timeseries_values) == 1:
@@ -1142,10 +1140,11 @@ def asset_form_factory(asset_type=None, **kwargs):
                 values=timeseries_values,
                 user=self.user,
                 name=timeseries_name,
-                scenario=self.scenario,
-                asset_type=ts_asset_type,
+                asset_type=asset_type_name,
+                field=timeseries_field,
                 defaults=ts_default_settings,
             )
+            timeseries.scenario.add(self.scenario)
 
             return timeseries
 
@@ -1452,18 +1451,6 @@ CUSTOM_TIMESERIES_FORMS = {
     "heat_demand": CreateHeatDemandForm,
 }
 
-ASSET_TYPE_TO_CATEGORY = {
-    "demand": "demand",
-    "gas_demand": "demand",
-    "h2_demand": "demand",
-    "heat_demand": "demand",
-    "pv_plant": "supply",
-    "wind_plant": "supply",
-    "biogas_plant": "supply",
-    "geothermal_conversion": "supply",
-    "solar_thermal_plant": "supply",
-}
-
 
 class TimeseriesModelForm(OpenPlanModelForm):
     # used in Timeseries Dashboard
@@ -1488,13 +1475,6 @@ class TimeseriesModelForm(OpenPlanModelForm):
                 raise ValidationError(f"Could not parse uploaded file: {e}")
 
         return uploaded_file
-
-    def clean(self):
-        cleaned_data = super().clean()
-        asset_type = cleaned_data.get("asset_type")
-        if asset_type:
-            self.instance.category = ASSET_TYPE_TO_CATEGORY.get(asset_type, "other")
-        return cleaned_data
 
     class Meta:
         model = Timeseries

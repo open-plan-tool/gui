@@ -489,8 +489,6 @@ ASSET_VERBOSE_NAMES = {
     "bus-h2": _("Hydrogen Bus"),
 }
 
-ASSET_TO_TIMESERIES_ASSET_TYPE = {}
-
 TIMESERIES_TYPES = (("scalar", "scalar"), ("vector", "vector"))
 TIMESERIES_ASSET_TYPES = (
     ("demand", ASSET_VERBOSE_NAMES["demand"]),
