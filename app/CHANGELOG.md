@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [v2.0.3] – 2026-12-10
 ### Added
 - Translation of CharFields and TextFields content in forms [[#619](https://github.com/open-plan-tool/gui/pull/619)]
 - A template filter "translate_value" to use gettext without pre-formatting from translate tag [[#619](https://github.com/open-plan-tool/gui/pull/619)]
