@@ -104,7 +104,7 @@
                 <div class="actions">
                     <a class="btn btn--action btn--hollow action"
                        href="{% url 'project_visualize_results' proj_id=project.id %}"
-                       {% if not project.get_scenarios_with_results %} style="display:none" {% endif %}>
+                       {% if not project.has_scenarios_with_results %} style="display:none" {% endif %}>
                         <span class="icon icon-results" aria-hidden="true"></span>
                         {% translate "Results" %}
                     </a>
@@ -174,7 +174,7 @@
                     <div class="card card-body">
                         <ul class="list-group">
 
-                            {% for scenario in project|scenario_list %}
+                            {% for scenario in project.prefetched_scenarios %}
                             <form>
                                 {% csrf_token %}
                                 <li class="list-group-item">
