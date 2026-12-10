@@ -13,7 +13,7 @@
 - Scenario timestamps start at the scenario start date; they were shifted by one day plus one timestep (25 h for hourly scenarios) in the datapackage and all result graphs [[#624](https://github.com/open-plan-tool/gui/pull/624)]
 - "Download results" works again: `dp_results` is already a dict [[#623](https://github.com/open-plan-tool/gui/pull/623)]
 - Users with edit rights are now allowed to reset and rerun existing simulations [[#617](https://github.com/open-plan-tool/gui/pull/617)]
-- Ensure simulation results are parsed after fetching via celery [[#626](https://github.com/open-plan-tool/gui/pull/626)]
+- Ensure simulation results are parsed after fetching via celery [[#626](https://github.com/open-plan-tool/gui/pull/626)] [[#627](https://github.com/open-plan-tool/gui/pull/627)]
 - Fix optimized capacity missing in asset result form [[#626](https://github.com/open-plan-tool/gui/pull/626)]
 - Fixed typo in eesyplan name [[#617](https://github.com/open-plan-tool/gui/pull/617)]
 - Translate the component names when a matching translation pair exists in the .po file  [[#619](https://github.com/open-plan-tool/gui/pull/619)]
