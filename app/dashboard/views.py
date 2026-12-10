@@ -857,14 +857,25 @@ def view_asset_parameters(request, scen_id, asset_type_name, asset_uuid):
                     }
                 )
                 if existing_asset.optimize_cap is True:
-                    context.update(
-                        {
-                            "optimized_add_cap": {
-                                "value": round(asset_results.optimized_capacity, 2),
-                                "unit": "kW",
+                    # TODO adapt with EesyplanResults when FancyResults is reformated
+                    try:
+                        context.update(
+                            {
+                                "optimized_add_cap": {
+                                    "value": round(asset_results.optimized_capacity, 2),
+                                    "unit": "kW",
+                                }
                             }
-                        }
-                    )
+                        )
+                    except:
+                        context.update(
+                            {
+                                "optimized_add_cap": {
+                                    "value": asset_results.optimized_capacity,
+                                    "unit": "kW",
+                                }
+                            }
+                        )
                 traces.append(
                     {
                         "value": json.loads(asset_results.flow_data),
