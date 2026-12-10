@@ -5,9 +5,21 @@ from epa.celery_config import app
 
 from projects.constants import PENDING
 from projects.models import Simulation
-from projects.requests import fetch_ezp_simulation_results
+from projects.requests import fetch_ezp_simulation_results, parse_ezp_results
 
 logger = logging.getLogger(__name__)
+
+
+def check_simulation(simulation):
+    previous_status = simulation.status
+
+    fetch_ezp_simulation_results(simulation)
+
+    simulation.refresh_from_db(fields=["status"])
+
+    if simulation.status != previous_status:
+        simulation.refresh_from_db()
+        parse_ezp_results(simulation, simulation.results)
 
 
 @app.task
@@ -19,6 +31,6 @@ def check_simulation_objects():
         return
 
     with ThreadPoolExecutor() as pool:
-        pool.map(fetch_ezp_simulation_results, pending_simulations)
+        pool.map(check_simulation, pending_simulations)
 
     logger.debug("Finished round for checking Simulation objects status.")

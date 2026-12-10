@@ -857,14 +857,25 @@ def view_asset_parameters(request, scen_id, asset_type_name, asset_uuid):
                     }
                 )
                 if existing_asset.optimize_cap is True:
-                    context.update(
-                        {
-                            "optimized_add_cap": {
-                                "value": round(asset_results.optimized_capacity, 2),
-                                "unit": "kW",
+                    # TODO adapt with EesyplanResults when FancyResults is reformated
+                    try:
+                        context.update(
+                            {
+                                "optimized_add_cap": {
+                                    "value": round(asset_results.optimized_capacity, 2),
+                                    "unit": "kW",
+                                }
                             }
-                        }
-                    )
+                        )
+                    except:
+                        context.update(
+                            {
+                                "optimized_add_cap": {
+                                    "value": asset_results.optimized_capacity,
+                                    "unit": "kW",
+                                }
+                            }
+                        )
                 traces.append(
                     {
                         "value": json.loads(asset_results.flow_data),
@@ -1172,9 +1183,8 @@ def download_results_datapackage(request, scen_id):
     with tempfile.TemporaryDirectory() as temp_dir:
         destination_path = Path(temp_dir)
 
-        datapackage.rebuild_dp_from_json(
-            json.loads(scenario.simulation.dp_results), destination_path, overwrite=True
-        )
+        dp_results = scenario.simulation.dp_results
+        datapackage.rebuild_dp_from_json(dp_results, destination_path, overwrite=True)
 
         # Place the temp directory into a zip folder
         zip_buffer = BytesIO()

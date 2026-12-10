@@ -181,7 +181,7 @@
                                     <div class="details">
                                         <input class="form-check-input project-{{ project.id }}" id="project{{ project.id }}scenario-{{ scenario.id }}" type="checkbox" value="{{ scenario.id }}" aria-label="">
                                         <label class="form-check-label" for="project{{ project.id }}scenario-{{ scenario.id }}">
-                                            <a class= "form-check-label" href="{% url 'scenario_steps_edit' proj_id=project.id scen_id=scenario.id step_id=1 %}"> {% translate scenario.name %} </a>
+                                            <a class= "form-check-label" href="{% url 'scenario_steps_edit' proj_id=project.id scen_id=scenario.id step_id=1 %}"> {{ scenario.name|translate_value }} </a>
                                         </label>
                                         <!--<div class="detail">
                                             <span class="detail__property">{% translate "Created" %}</span>

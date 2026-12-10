@@ -34,7 +34,11 @@ from projects.decorators import (
     user_has_read_rights,
     user_is_owner,
 )
-from projects.helpers import PARAMETERS, format_scenario_for_mvs
+from projects.helpers import (
+    PARAMETERS,
+    format_scenario_for_mvs,
+    get_component_categories,
+)
 from projects.models import (
     ASSET_MAPPING,
     Asset,
@@ -416,7 +420,7 @@ def project_update(request, proj_id):
 
 @login_required
 @require_http_methods(["GET", "POST"])
-@user_is_owner
+@user_has_edit_rights
 def project_export(request, proj_id):
     project = get_object_or_404(Project, id=proj_id)
 
@@ -956,58 +960,7 @@ def scenario_create_parameters(request, proj_id, scen_id=None, step_id=1, max_st
 @login_required
 @require_http_methods(["GET", "POST"])
 def scenario_create_topology(request, proj_id, scen_id, step_id=2, max_step=3):
-    components = {
-        "providers": {
-            "dso": _("Electricity DSO"),
-            "gas_dso": _("Fuel DSO"),
-            "h2_dso": _("H2 DSO"),
-            "heat_dso": _("Heat DSO"),
-        },
-        "production": {
-            "pv_plant": _("PV Plant"),
-            "wind_plant": _("Wind Plant"),
-            "biogas_plant": _("Biogas Plant"),
-            "geothermal_conversion": _("Geothermal Conversion"),
-            "solar_thermal_plant": _("Solar Thermal Plant"),
-            # "commodity": _("Commodity"),
-            # "shortage": _("Shortage"),
-        },
-        "conversion": {
-            "electrical_transformer": _("Electrical Transformer"),
-            "diesel_generator": _("Diesel Generator"),
-            "fuel_cell": _(" Fuel Cell"),
-            "gas_boiler": _("Gas Boiler"),
-            "electrolyzer": _("Electrolyzer"),
-            "heat_pump": _("Heat Pump"),
-            "chp": _("Combined Heat and Power"),
-            "chp_fixed_ratio": _("CHP fixed ratio"),
-            # "auxiliary_heat": _("Auxiliary Heat"),
-        },
-        "storage": {
-            "bess": _("Electricity Storage"),
-            # "gess": _("Gas Storage"),
-            "h2ess": _("H2 Storage"),
-            "hess": _("Heat Storage"),
-        },
-        "demand": {
-            "demand": _("Electricity Demand"),
-            # "gas_demand": _("Gas Demand"),
-            "h2_demand": _("H2 Demand"),
-            "heat_demand": _("Heat Demand"),
-            # "sink": _("Sink"),
-            # "excess": _("Excess"),
-        },
-        "transport": {
-            "heating_network": _("Heating Network"),
-            "heating_pipe": _("Heating pipe"),
-        },
-        "bus": {
-            "bus-electricity": _("Electricity Bus"),
-            "bus-heat": _("Heat Bus"),
-            "bus-gas": _("Fuel Bus"),
-            "bus-h2": _("Hydrogen Bus"),
-        },
-    }
+    components = get_component_categories()
     group_names = {group: _(group) for group in components}
 
     # TODO: if the scenario exists, load it, otherwise default form
@@ -1334,38 +1287,6 @@ def scenario_steps(request, proj_id, step_id=None, scen_id=None):
     )
 
 
-# TODO delete this useless code here
-@login_required
-@require_http_methods(["GET"])
-@user_has_read_rights
-def scenario_view(request, scen_id, step_id):
-    """Scenario View. GET request only."""
-    scenario = get_object_or_404(Scenario, pk=scen_id)
-    return HttpResponseRedirect(reverse("project_search", args=[scenario.project.id]))
-
-
-# TODO delete this useless code here
-@login_required
-@require_http_methods(["GET"])
-@user_is_owner
-def scenario_update(request, scen_id, step_id):
-    """Scenario Update View. POST request only."""
-    scenario = get_object_or_404(Scenario, pk=scen_id)
-    if request.POST:
-        form = ScenarioUpdateForm(request.POST)
-        if form.is_valid():
-            [
-                setattr(scenario, name, value)
-                for name, value in form.cleaned_data.items()
-            ]
-            scenario.save(update_fields=form.cleaned_data.keys())
-            return HttpResponseRedirect(
-                reverse("project_search", args=[scenario.project.id])
-            )
-    else:
-        raise Http404("An error occurred while updating the Scenario.")
-
-
 @login_required
 @require_http_methods(["GET"])
 @user_has_edit_rights
@@ -1400,7 +1321,7 @@ def scenario_export(request, proj_id):
 
 @login_required
 @require_http_methods(["GET"])
-@user_is_owner
+@user_has_edit_rights
 def scenario_export_as_datapackage(request, scen_id, n_timestamps=None):
     scenario = get_object_or_404(Scenario, id=int(scen_id))
 
@@ -1433,7 +1354,7 @@ def scenario_export_as_datapackage(request, scen_id, n_timestamps=None):
 
 @login_required
 @require_http_methods(["GET"])
-@user_is_owner
+@user_has_edit_rights
 def scenario_export_as_jsonified_datapackage(request, scen_id, n_timestamps=None):
     scenario = get_object_or_404(Scenario, id=int(scen_id))
 
@@ -1489,7 +1410,7 @@ def reparse_scenario_simulation_results(request, scen_id):
 
 @login_required
 @require_http_methods(["GET"])
-@user_is_owner
+@user_has_edit_rights
 def project_export_as_datapackage(request, proj_id, n_timestamps=None):
     project = get_object_or_404(Project, id=int(proj_id))
 
@@ -1521,7 +1442,7 @@ def project_export_as_datapackage(request, proj_id, n_timestamps=None):
 
 @login_required
 @require_http_methods(["POST"])
-@user_is_owner
+@user_has_edit_rights
 def scenario_delete(request, scen_id):
     scenario = get_object_or_404(Scenario, id=scen_id)
     if request.POST:
@@ -1534,7 +1455,7 @@ def scenario_delete(request, scen_id):
 
 @login_required
 @require_http_methods(["POST"])
-@user_is_owner
+@user_has_edit_rights
 def scenario_reset_simulation(request, scen_id):
     scenario = get_object_or_404(Scenario, id=scen_id)
     if request.POST:
@@ -1572,7 +1493,7 @@ def reset_scenario_changes(request, scen_id):
 
 @login_required
 @require_http_methods(["GET", "POST"])
-@user_is_owner
+@user_has_edit_rights
 def sensitivity_analysis_create(request, scen_id, sa_id=None, step_id=4):
     excuses_design_under_development(request)
     scenario = get_object_or_404(Scenario, id=scen_id)
@@ -2408,7 +2329,7 @@ def fetch_sensitivity_analysis_results(request, sa_id):
 
 @login_required
 @require_http_methods(["GET"])
-@user_is_owner
+@user_has_edit_rights
 def simulation_cancel(request, scen_id):
     scenario = get_object_or_404(Scenario, id=scen_id)
     qs = Simulation.objects.filter(scenario=scen_id)

@@ -232,8 +232,11 @@ def parse_ezp_results(simulation, response_results):
 
                         opt_capacity = None
                         if invest is not None:
-                            if fl in invest.columns:
-                                opt_capacity = invest.loc[0, fl]
+                            # TODO here the eesyplan ImportedResults will need to be adapted anyway
+                            # Because zhe "flow" key return a dataframe with oemof-solph objects in
+                            # the columns but not the "invest" key
+                            if str(fl) in invest.columns:
+                                opt_capacity = invest.loc[0, str(fl)]
 
                         asset_type_name = get_component_type(es_dp, component)
                         try:
