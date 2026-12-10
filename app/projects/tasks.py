@@ -19,7 +19,7 @@ def check_simulation(simulation):
 
     if simulation.status != previous_status:
         simulation.refresh_from_db()
-        parse_ezp_results(simulation)
+        parse_ezp_results(simulation, simulation.results)
 
 
 @app.task
