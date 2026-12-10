@@ -518,16 +518,64 @@ def project_delete(request, proj_id):
 @login_required
 @require_http_methods(["GET"])
 def project_search(request, proj_id=None, scen_id=None):
-    # project_list = Project.objects.filter(user=request.user)
-    # shared_project_list = Project.objects.filter(viewers=request.user)
+    from django.db.models import Exists, OuterRef, Prefetch, Q
+
+    scenarios_with_results = Scenario.objects.filter(
+        project_id=OuterRef("pk"),
+        simulation__isnull=False,
+        simulation__results__isnull=False,
+    )
+
+    scenario_queryset = (
+        Scenario.objects.select_related("simulation")
+        .only(
+            "id",
+            "name",
+            "project_id",
+            "simulation__id",
+            "simulation__status",
+        )
+        .order_by("name")
+    )
+
     combined_projects_list = (
         Project.objects.filter(
             Q(user=request.user) | Q(viewers__user__email=request.user.email)
         )
         .distinct()
-        .order_by("date_created")
-        .reverse()
+        .select_related("user", "economic_data")
+        .only(
+            "id",
+            "name",
+            "country",
+            "date_created",
+            "latitude",
+            "longitude",
+            "user__email",
+            "economic_data__duration",
+            "economic_data__currency",
+        )
+        .annotate(has_scenarios_with_results=Exists(scenarios_with_results))
+        .prefetch_related(
+            Prefetch(
+                "scenario_set",
+                queryset=scenario_queryset,
+                to_attr="prefetched_scenarios",
+            )
+        )
+        .order_by("-date_created")
     )
+
+    # project_list = Project.objects.filter(user=request.user)
+    # shared_project_list = Project.objects.filter(viewers=request.user)
+    # combined_projects_list = (
+    #     Project.objects.filter(
+    #         Q(user=request.user) | Q(viewers__user__email=request.user.email)
+    #     )
+    #     .distinct()
+    #     .order_by("date_created")
+    #     .reverse()
+    # )
 
     scenario_upload_form = UploadFileForm(
         labels=dict(name=_("New scenario name"), file=_("Scenario file"))
