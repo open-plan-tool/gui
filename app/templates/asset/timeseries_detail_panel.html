@@ -45,17 +45,19 @@
             <div class="detail-label">Length</div>
             <div>{{ selected_timeseries.values|length }} points</div>
 
+            {% with unit=selected_timeseries.units|default_if_none:"" %}
             <div class="detail-label">Peak</div>
-            <div>{{ peak|default:"-" }} {% if peak %} {{ selected_timeseries.units }} {% endif %}</div>
+            <div>{{ peak|floatformat:"-1g"|default:"-" }}{% if peak is not None %} {{ unit }}{% endif %}</div>
 
             <div class="detail-label">Mean</div>
-            <div>{{ mean|default:"-" }} {% if mean %} {{ selected_timeseries.units }} {% endif %}</div>
+            <div>{{ mean|floatformat:"-1g"|default:"-" }}{% if mean is not None %} {{ unit }}{% endif %}</div>
 
             <div class="detail-label">Annual Total</div>
-            <div>{{ annual_total|default:"-" }} {% if annual_total %} {{ selected_timeseries.units }} {% endif %}</div>
+            <div>{{ selected_timeseries.annual_total|floatformat:"-1g"|default:"-" }}{% if selected_timeseries.annual_total is not None %} {{ unit }}{% endif %}</div>
 
-            <div class="detail-label">Zero or missing</div>
-            <div>{{ zero_or_missing|default:"-" }} {% if zero_or_missing %} values {% endif %}</div>
+            <div class="detail-label">Missing values</div>
+            <div>{{ missing_values|default:"0" }}</div>
+            {% endwith %}
         </div>
 
         <div class="detail-plot"
