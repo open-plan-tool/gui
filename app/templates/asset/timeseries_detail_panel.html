@@ -30,9 +30,6 @@
                 {% endif %}
             </div>
 
-            <div class="detail-label">Open source</div>
-            <div>{{ selected_timeseries.open_source|yesno:"Yes,No" }}</div>
-
             <div class="detail-label">Start date</div>
             <div>{{ selected_timeseries.start_date|date:"Y-m-d H:i"|default:"-" }}</div>
 

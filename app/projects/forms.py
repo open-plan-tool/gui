@@ -1460,7 +1460,6 @@ class TimeseriesModelForm(OpenPlanModelForm):
     def __init__(self, *args, require_file=False, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["timeseries_file"] = forms.FileField(required=require_file)
-        self.fields["open_source"].required = False
 
         for field in self.fields:
             self.add_help_text_icon(field, RTD_link=True)
@@ -1497,6 +1496,8 @@ class TimeseriesModelForm(OpenPlanModelForm):
             "units",
             "time_step",
             "category",
+            "open_source",
+            "generation_parameters",
         ]
         widgets = {
             "start_date": forms.DateTimeInput(
@@ -1511,6 +1512,4 @@ class TimeseriesModelForm(OpenPlanModelForm):
                 attrs={"placeholder": "e.g. household_demand_2024"}
             ),
             "description": forms.Textarea(attrs={"rows": 2}),
-            "generation_parameters": forms.Textarea(attrs={"rows": 2}),
-            "open_source": forms.CheckboxInput(),
         }
