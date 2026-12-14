@@ -124,6 +124,9 @@ function plotSelectedTimeseries() {
                 ? values.map((_, i) => new Date(start.getTime() + i * 3600_000).toISOString())
                 : values.map((_, i) => i);
             makePlotly(x, values, "ts_detail_plot");
+            if (data["generation_parameters"]) {
+                showGenerationParameters(data["generation_parameters"], data["units"], data["labels"], "ts_detail");
+            }
         })
         .catch(err => {
             plotDiv.textContent = "Could not load timeseries values.";
