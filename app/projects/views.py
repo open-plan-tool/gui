@@ -192,16 +192,12 @@ def timeseries_dashboard(request, ts_id=None):
             )
 
             values = selected_timeseries.values
-            zero_or_missing = sum(
-                1
-                for v in values
-                if v is None or (isinstance(v, float) and math.isnan(v)) or v == 0
-            )
-            if values:
-                context["annual_total"] = sum(values)
-                context["mean"] = round(sum(values) / len(values), 3)
-                context["peak"] = max(values)
-                context["zero_or_missing"] = zero_or_missing
+            valid_values = [v for v in values if v is not None and not math.isnan(v)]
+            context["missing_values"] = len(values) - len(valid_values)
+            if valid_values:
+                context["annual_total"] = sum(valid_values)
+                context["mean"] = sum(valid_values) / len(valid_values)
+                context["peak"] = max(valid_values)
 
         except Timeseries.DoesNotExist:
             pass
