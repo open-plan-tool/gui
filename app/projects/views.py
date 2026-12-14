@@ -195,7 +195,6 @@ def timeseries_dashboard(request, ts_id=None):
             valid_values = [v for v in values if v is not None and not math.isnan(v)]
             context["missing_values"] = len(values) - len(valid_values)
             if valid_values:
-                context["annual_total"] = sum(valid_values)
                 context["mean"] = sum(valid_values) / len(valid_values)
                 context["peak"] = max(valid_values)
 
