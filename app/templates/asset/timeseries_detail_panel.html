@@ -1,13 +1,13 @@
 <div class="panel" id="timeseries_details_panel">
     {% if selected_timeseries %}
-        <h2>Details</h2>
-        <div class="muted" style="margin-bottom: 16px;">
-            Selected time series
-        </div>
+        <h2 style="overflow-wrap: anywhere;">{{ selected_timeseries.name|default:"Unnamed" }}</h2>
+        {% if selected_timeseries.description %}
+            <div class="muted" style="margin-bottom: 16px;">
+                {{ selected_timeseries.description|linebreaksbr }}
+            </div>
+        {% endif %}
 
         <div class="detail-grid">
-            <div class="detail-label">Name</div>
-            <div>{{ selected_timeseries.name|default:"Unnamed" }}</div>
 
             <div class="detail-label">Category</div>
             <div>{{ selected_timeseries.get_category_display|default:"-" }}</div>
